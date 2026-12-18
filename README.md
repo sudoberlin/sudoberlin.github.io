@@ -1,6 +1,6 @@
 # sudoberlin.github.io
 
-Personal site of Shubham Singh. Robot learning, manipulation and human-robot interaction.
+Personal site of Shubham Singh. Robot learning, world models, reinforcement learning and manipulation.
 
 Live at https://sudoberlin.github.io
 
