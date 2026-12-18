@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shubham Singh</title>
-  <meta name="description" content="Shubham Singh. Robot learning, manipulation and human-robot interaction. Independent research on how vision-language-action policies respond to reworded instructions.">
+  <meta name="description" content="Shubham Singh. Robot learning, world models, reinforcement learning and manipulation. Independent research on how vision-language-action policies respond to reworded instructions.">
   <meta name="author" content="Shubham Singh">
   <meta property="og:title" content="Shubham Singh">
-  <meta property="og:description" content="Robot learning, manipulation and human-robot interaction.">
+  <meta property="og:description" content="Robot learning, world models, reinforcement learning and manipulation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sudoberlin.github.io/">
   <meta property="og:image" content="https://sudoberlin.github.io/photo.jpg">
@@ -35,7 +35,7 @@
       <img class="portrait" src="photo.jpg?v=3" alt="Shubham Singh" width="160" height="160">
       <div>
         <h1>Shubham Singh</h1>
-        <p class="tagline">Robot learning &middot; Manipulation &middot; Human-robot interaction</p>
+        <p class="tagline">Robot learning &middot; World models &middot; Reinforcement learning &middot; Manipulation</p>
         <nav class="links" aria-label="Contact and profiles">
           <a href="mailto:shubhamsingh.research@gmail.com">Email</a>
           <a href="https://drive.google.com/file/d/1ckSeyqzKIKbMI1ZPZMiWfEYR6jcXc6MO/view?usp=sharing">CV</a>
@@ -46,18 +46,18 @@
     </header>
 
     <section class="about">
-      <p>I'm interested in how robots learn to act in the physical world and how they work alongside the people who instruct them. Most of what I've built comes back to one question: does a learned system keep behaving sensibly when its inputs drift away from what it was trained on? In robotics that question matters most, because a failure is physical.</p>
-      <p>My current work is an independent study of vision-language-action models, asking whether a robot policy does the same thing when the same request is worded differently. Over the longer run I want to be able to build a robot system end to end, from perception and learning through to control and kinematics.</p>
+      <p>I'm interested in how a robot can learn from predicting what its own actions will do. A policy that can anticipate the result of a move can catch its own mistakes and keep improving from what actually happens. Most of what I've built comes back to one question: does a learned system keep behaving sensibly when its inputs drift away from what it was trained on? In robotics that question matters most, because a failure is physical.</p>
+      <p>My current work is an independent study of vision-language-action models, testing whether OpenVLA does the same thing on LIBERO tasks in MuJoCo when one instruction is worded differently. The next step I want to take is a world model that predicts what an action will do, with reinforcement learning that improves the policy from those predictions. Over the longer run I want to be able to build a robot system end to end, from perception and learning through to control and kinematics.</p>
       <p>Before this I spent several years as an engineer on machine learning systems and computer vision software. I hold an M.S. in Computer Science from the University of Texas at Dallas and a B.Tech in Electronics and Communication Engineering from NIT Nagaland, and I live in Dallas.</p>
     </section>
 
     <section id="interests">
       <h2>Interests</h2>
       <ul class="interests">
-        <li><span>Robot learning</span> vision-language-action models, imitation and reinforcement learning, sample-efficient exploration</li>
-        <li><span>Manipulation</span> policies that hold up under shifts in scene, wording and embodiment</li>
-        <li><span>Human-robot interaction</span> how people instruct robots, and robots that notice when an instruction is unclear</li>
-        <li><span>Evaluation</span> controlled, simulation-based tests that trace a failure to its cause</li>
+        <li><span>World models</span> learned models that predict the outcome of an action before the robot commits to it</li>
+        <li><span>Reinforcement learning</span> improving a policy from those predictions and from real outcomes, with sample-efficient exploration</li>
+        <li><span>Vision-language-action models</span> how reliably policies follow language across shifts in scene, wording and embodiment</li>
+        <li><span>Manipulation and evaluation</span> controlled, simulation-based tests that trace a failure to its cause</li>
       </ul>
     </section>
 
@@ -67,7 +67,7 @@
       <article class="item">
         <h3><a href="https://github.com/sudoberlin/vla-phrasing-brittleness">Instruction-phrasing brittleness in vision-language-action models</a></h3>
         <p class="meta">Independent study &middot; ongoing</p>
-        <p>Vision-language-action policies such as OpenVLA are built on pretrained vision-language models that handle paraphrase well. "Put the spoon on the towel" and "place the spoon on the towel" name the same task, so a policy that kept its backbone's language ability should act the same way for both. I test whether it does. The scene, camera and robot state are held fixed in SimplerEnv and only the instruction text changes, so any difference in behaviour can be traced to wording and not to perception or control.</p>
+        <p>Vision-language-action policies such as OpenVLA are built on pretrained vision-language models that handle paraphrase well. "Put the spoon on the towel" and "place the spoon on the towel" name the same task, so a policy that kept its backbone's language ability should act the same way for both. I test whether it does. The scene, camera and robot state are held fixed in simulation (a first harness in SimplerEnv, now moving to LIBERO tasks in MuJoCo) and only the instruction text changes, so any difference in behaviour can be traced to wording and not to perception or control.</p>
         <figure>
           <img src="vla-method.svg" alt="The scene is held fixed and only the instruction changes. The policy is measured per frame and over full episodes." loading="lazy">
           <figcaption>Each task has a canonical instruction and twelve paraphrases in six categories. A same-frame probe measures how much single actions change, and full rollouts measure success and trajectory divergence against a control run.</figcaption>
@@ -82,7 +82,7 @@
       </article>
     </section>
 
-    <section id="projects">
+    <section id="publications"><h2>Publications</h2><article class="item"><h3>From Detection to Action: Closing the Response Gap with AI-Driven XDR Simulation</h3><p class="meta">ITNG 2027 &middot; Springer &middot; accepted</p><p>With co-authors. A link will follow once the proceedings are published.</p></article></section> <section id="projects">
       <h2>Projects</h2>
 
       <article class="item">
@@ -162,7 +162,7 @@
     </section>
 
     <footer>
-      <p>Python &middot; C++ &middot; PyTorch</p>
+      <p>Python &middot; C++ &middot; PyTorch &middot; MuJoCo</p>
       <p>&copy; 2026 Shubham Singh</p>
     </footer>
 
