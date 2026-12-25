@@ -1,429 +1,251 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning &middot; Shubham Singh</title>
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="author" content="Shubham Singh">
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=7">
-</head>
-<body>
-  <nav class="topbar" aria-label="Sections">
-    <div class="topbar-inner">
-      <a class="brand" href="../">Shubham Singh</a>
-      <div class="sections">
-        <a href="#plan">Plan</a>
-        <a href="#weeks">Weeks</a>
-        <a href="#checkpoints">Checkpoints</a>
-        <a href="#resources">Resources</a>
-        <a href="../tools/">Tools</a>
-      </div>
-    </div>
-  </nav>
-  <main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Learning &middot; Shubham Singh</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Shubham Singh">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Saira:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#17181a,#f3f3f1);--dim:light-dark(#55585c,#b3b6ba);--floor:light-dark(#eceeee,#26282b);--floor2:light-dark(#d8dbdb,#34373b);--orange:light-dark(#ff6a13,#f0650f);--go:light-dark(#1f3fff,#8b9dff);--onGo:light-dark(#fff,#10121c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:0 16px 64px}
+h1,h2,h3{font-family:Saira,Barlow,sans-serif;line-height:1.1;margin:0;font-weight:700}p{margin:0}a{color:var(--go)}
+button{font:600 17px Barlow,sans-serif;min-height:48px;padding:8px 18px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--go);border-color:var(--go);color:var(--onGo)}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}svg{display:block;width:100%}svg text{font-family:Saira,sans-serif;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--go)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--orange);color:#17181a}.top>div{max-width:760px;margin:auto;padding:14px 16px;display:flex;gap:8px;align-items:center}
+.top p{max-width:760px;margin:auto;padding:12px 16px 0;display:flex;justify-content:space-between;font-weight:600}.top a{color:#17181a}.top button{border-color:#17181a;color:#17181a;flex:1}.top button[aria-pressed=true]{background:#17181a;color:#fff}
+.head{padding:28px 0 8px}.head h1{font-size:clamp(38px,8vw,52px)}.head p{font-size:19px;margin-top:6px}
+.prog{height:10px;background:var(--floor2);border-radius:5px;margin:18px 0 6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--orange)}.small{font-size:16px;color:var(--dim)}
+.part{border-top:3px solid var(--ink);margin-top:28px;padding-top:18px}.part h2{font-size:28px;margin:2px 0 6px}.part.ok h2{color:var(--dim)}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}li.st{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:14px 0}
+li.st::before{content:counter(s);font:700 22px/44px Saira,sans-serif;width:44px;height:44px;border-radius:50%;background:var(--orange);color:#17181a;text-align:center}
+.st p,.lk span{overflow-wrap:anywhere}.st h3{font-size:20px;line-height:44px}
+.lk{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--floor);border-radius:6px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:var(--ink);line-height:1.3}.lk:hover b{text-decoration:underline}
+.lk svg{width:32px;height:32px;color:var(--go)}.lk b,.lk span span{display:block}.lk span span{font-size:16px;color:var(--dim)}.lk i{font:600 17px Saira,sans-serif;white-space:nowrap}
+.cb{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 6px;font-size:16px}.cb button{flex:none;min-height:44px}pre{overflow-x:auto;margin:0;background:#17181a;color:#f3f3f1;border:1px solid var(--floor2);border-radius:6px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace}code{overflow-wrap:anywhere}
+.fin{width:100%;margin-top:8px;font-size:19px;min-height:56px}
+.nav{display:flex;gap:10px;margin-top:32px}.nav button{flex:1}.tip{background:var(--floor);border-radius:6px;padding:14px 16px;margin-top:20px;font-size:17px}
+</style>
+<nav class="top"><p><a href="../">Shubham Singh</a><a href="../tools/">Tools</a></p><div><button id="tday">Today</button><button id="tall">All 36 days</button></div></nav>
+<main>
+<div id="vday">
+<header class="head"><h1 id="dn">Day 1</h1><p id="di"></p><div class="prog"><i id="pb"></i></div><p class="small" id="pt"></p></header>
+<p class="tip">Go top to bottom. Stop after 6 hours, even mid-step, and pick up here next time. Finished early? Go to the next day.</p>
+<div id="parts"></div>
+<div class="nav"><button id="prev">Previous day</button><button id="next">Next day</button></div>
+<style>.demo{border-top:3px solid var(--ink);margin-top:40px;padding-top:18px}.demo h2{font-size:28px;margin-bottom:12px}.sim{background:var(--floor);border-radius:8px;overflow:hidden;margin-bottom:12px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.say{font-weight:600;margin-top:12px}.demo label{font-weight:600;display:block;margin-top:12px}</style>
+<section class="demo" data-t="0"><h2>Optional: see control working</h2><svg class="sim" id="cart" viewBox="0 0 480 300" role="img" aria-label="Cart balancing a pole on a rail"></svg><p>Click each button and watch what happens to the cart. Only LQR keeps it on the rail.</p><div class="btns" id="cm"></div><p class="say" id="cs"></p></section>
+<section class="demo" data-t="1"><h2>Optional: see RL working</h2><svg class="sim" id="grid" viewBox="0 0 480 320" role="img" aria-label="Grid robot learning a route to its goal"></svg><p>Press Forget, then 50 tries. The robot finds the goal from reward alone.</p><label for="eps">Random moves: <span id="epv">20%</span></label><input type="range" id="eps" min="0" max="100" step="10" value="20"><div class="btns"><button id="r1">1 try</button><button id="r50">50 tries</button><button id="r0">Forget</button></div><p class="say" id="rs"></p></section>
+<section class="demo" data-t="2"><h2>Optional: see copying drift</h2><svg class="sim" id="il" viewBox="0 0 480 300" role="img" aria-label="Copied paths drifting away from an expert path"></svg><p>Slide the number of demos up and watch the copies stay on the path. Toy model, to show the idea.</p><label for="demos">Demos: <span id="dv">8</span></label><input type="range" id="demos" min="2" max="50" value="8"><p class="say" id="is"></p></section>
+<section class="demo" data-t="3"><h2>Optional: see a VLA get confused</h2><svg class="sim" id="arm" viewBox="0 0 480 320" role="img" aria-label="Robot arm reaching for a block after an instruction"></svg><p>Same block, different words. Scripted example of the failure you'll measure, not a real model.</p><div class="btns" id="vm"></div><p class="say" id="vs"></p></section>
+</div>
+<style>#vall h1{font-size:40px;padding-top:28px}.tp{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:32px 0 8px;border-bottom:3px solid var(--ink);padding-bottom:8px}.tp h2{font-size:26px}.row{display:grid;grid-template-columns:76px minmax(0,1fr) 34px;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--floor2);border-radius:0;padding:12px 0;align-items:center;font-weight:400;line-height:1.35}.row b{font-family:Saira,sans-serif}.row small{display:block;color:var(--dim);font-size:15px}.row em{font-style:normal;display:block}.row.now{background:var(--orange);color:#17181a;padding-inline:10px;border-radius:6px}.row.now small{color:#17181a}.ck{width:28px;height:28px;border:2px solid currentColor;border-radius:50%}.ck.half{background:linear-gradient(90deg,var(--go) 50%,transparent 50%)}.ck.full{background:var(--go);border-color:var(--go)}</style>
+<div id="vall" hidden><h1>All 36 days</h1><p>Tap a day to open it.</p><div id="list"></div></div>
+<p class="small" id="sv" style="margin-top:32px">Your progress is saved in this browser.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const Y=i=>'https://youtu.be/'+i,SU='https://spinningup.openai.com/en/latest/',TUT='https://arxiv.org/html/2510.12403v1',MRB='https://hades.mech.northwestern.edu/index.php/Modern_Robotics',LD='https://huggingface.co/docs/lerobot/en/',GY='https://gymnasium.farama.org/environments/mujoco/';
+// resource: [v video | r read, title, exact part, minutes, url]
+const P=['Control','RL','Imitation','VLA'];
+const W=[
+{p:0,s:'Fall',t:'Make it fall, then catch it',why:'Feedback means: measure the error, push against it, repeat. You build that loop by hand and find out where it breaks.',skip:'The other playlist videos for now, and any PID math with Laplace transforms.',d:[
+['c','Watch the pole fall','Run the code below. With no force, the pole tips within about 35 steps. Then print obs and match each of the 4 numbers to what you see.',[['r','Inverted Pendulum page','Only Action Space, Observation Space and Episode End',10,GY+'inverted_pendulum/']],'You can say what all 4 numbers in obs mean.',`import gymnasium as gym
+env = gym.make("InvertedPendulum-v5", render_mode="human")
+obs, _ = env.reset(seed=0)
+for step in range(1000):
+    x, angle, x_vel, angle_vel = obs
+    force = 0                 # the only line you change on day 2
+    obs, r, fell, timeout, _ = env.step([force])
+    if fell or timeout: break
+print("steps:", step + 1, "cart ended at:", round(obs[0], 2))`,'pip install "gymnasium[mujoco]" scipy'],
+['w','See the whole idea of control','Video 1 shows why feedback beats a fixed plan. Video 2 writes motion as x\' = Ax. Pause and write A for a mass on a spring.',[['v','Control Bootcamp: Overview','All of it',20,Y('Pi7l8mMjYVE')],['v','Linear Systems','All of it',25,Y('nyqJJdhReiA')]],'You can sketch the loop: sensor, controller, motor, robot.'],
+['c','Push toward the lean (P)','Open your day 1 script and set force = 10 * angle. Then try 2 and 30. Too weak falls, too strong shakes.',[['v','What Is PID Control? Part 1','MATLAB, all of it',12,Y('wkfEZmsQqiA')]],'It lasts about 100 steps and you can see it wobble.'],
+['c','Stop the wobble (D)','Now use force = 10 * angle + 1 * angle_vel. The second part brakes the swing before it overshoots.',[],'It lasts more than twice as long as with P alone.'],
+['w','Learn to spot "unstable" in a matrix','Eigenvalues tell you if a system settles or blows up. Positive real part means it falls over.',[['v','Stability and Eigenvalues','All of it',20,Y('h7nJ6ZL4Lf0')]],'np.linalg.eigvals on an upright pendulum gives you one positive value, and you know why.'],
+['t','Find out what really ends the run','Plot angle and cart position on one chart for your P + D controller. The pole looks fine. Something else fails.',[],'You can name the failure in one sentence. LQR fixes it next.']]},
+{p:0,s:'LQR',t:'Balance and stay centered',why:'LQR looks at all 4 numbers at once and computes the best gains for you. It\'s the baseline that RL has to beat later.',skip:'Playlist videos 7 to 11 (Gramians, PBH, Cayley-Hamilton) and everything from video 15 on (Kalman filters).',d:[
+['w','Turn a curvy system into a straight one','Near the upright position the pendulum behaves almost linearly. This is how you get the A and B matrices.',[['v','Linearizing Around a Fixed Point','All of it',31,Y('1YMTkELi3tE')]],'You can explain why LQR only works near upright.'],
+['w','Can you even control it?','One motor, four numbers to fix. Controllability says whether that\'s possible.',[['v','Controllability','All of it',33,Y('u5Sv7YKAkt4')]],'You can say what rank 4 means for your cart.'],
+['w','Meet the exact system you\'re coding','He derives your pendulum\'s equations, then picks the closed-loop behavior by hand.',[['v','Inverted Pendulum on a Cart','All of it',15,Y('qjhAAQexzLg')],['v','Pole Placement','All of it',13,Y('M_jchYsTZvM')]],'You can write u = -Kx and say what K does.'],
+['w','Let math choose K','Q punishes error, R punishes effort. Before you code it, guess what a huge R does to the cart.',[['v','LQR for the Inverted Pendulum','All of it',13,Y('1_UobILf3cc')]],'You wrote down your guess about R.'],
+['c','Code LQR','Measure A and B by nudging the simulator, solve for K, run it. Type it yourself, line by line.',[],'It holds all 1,000 steps with the cart near 0.',`import numpy as np, gymnasium as gym
+from scipy.linalg import solve_discrete_are
+env = gym.make("InvertedPendulum-v5"); sim = env.unwrapped; env.reset()
+def f(z, u):                      # one simulator step from state z
+    sim.set_state(z[:2], z[2:]); sim.do_simulation([u], sim.frame_skip)
+    return np.r_[sim.data.qpos, sim.data.qvel]
+e, I, o = 1e-4, np.eye(4), np.zeros(4)
+A = np.array([(f(e*I[i], 0) - f(-e*I[i], 0)) / (2*e) for i in range(4)]).T
+B = ((f(o, e) - f(o, -e)) / (2*e)).reshape(4, 1)
+Q, R = np.diag([1, 10, 1, 1]), np.eye(1)
+P = solve_discrete_are(A, B, Q, R)
+K = np.linalg.solve(R + B.T @ P @ B, B.T @ P @ A)
+obs, _ = env.reset(seed=0)
+for step in range(1000):
+    obs, r, fell, timeout, _ = env.step(np.clip(-K @ obs, -3, 3))
+    if fell or timeout: break
+print("steps:", step + 1, "cart ended at:", round(obs[0], 2))`],
+['t','PD vs LQR on one chart','10 seeds each. Plot cart position over time and count steps survived. Then raise reset_noise_scale until LQR fails too.',[],'One chart, plus the noise level where LQR breaks.']]},
+{p:0,s:'Arm math',t:'Where is the hand?',why:'A VLA says "move the hand 2 cm left". Motors only understand joint angles. This part is the translator between the two.',skip:'Screw theory: twists, wrenches, exponential coordinates, product of exponentials. A 2-link arm needs only sin and cos.',d:[
+['w','Joints, freedom, reach','How many numbers describe a robot, and which places its hand can get to.',[['v','Ch. 2.2: Degrees of Freedom of a Robot','All of it',6,Y('zI64DyaRUvQ')],['v','Ch. 2.3.1: Configuration Space','All of it',5,Y('FyLNR3edOds')],['v','Ch. 2.5: Task Space and Workspace','All of it',2,Y('hTuW51CpUg4')]],'You can tell joint space from task space.'],
+['w','Rotations and frames','A 3x3 matrix for turning, a 4x4 matrix for turning plus moving. Every robot library uses these.',[['v','Ch. 3.2.1: Rotation Matrices, 1','All of it',3,Y('OZucG1DY_sY')],['v','Ch. 3.2.1: Rotation Matrices, 2','All of it',4,Y('6KIPusOv5fA')],['v','Ch. 3.3.1: Homogeneous Transforms','All of it',6,Y('vlb3P7arbkU')]],'You can multiply two 4x4 transforms and say where the point went.'],
+['r','Joints to hand, on paper','Read how a flat arm\'s hand position is just a sum of sines and cosines. Redo it for 2 links by hand.',[['r','Modern Robotics, chapter 4','Only the opening pages, stop at section 4.1 (free PDF)',20,MRB]],'You have x and y of the hand as formulas of two angles.'],
+['c','Code a 2-link arm','Write fk(q1, q2) that returns the hand position, and draw the arm in matplotlib. Sweep both joints to draw everywhere it can reach.',[],'The reach picture looks like a ring.'],
+['w','Hand to joints','The Jacobian says how a small joint move shifts the hand. Run it backward, over and over, to reach a target.',[['v','Ch. 5: Velocity Kinematics','All of it',8,Y('6tj8QLF69Ok')],['v','Ch. 5.3: Singularities','All of it',7,Y('vjJgTvnQpBs')],['v','Ch. 6.2: Numerical IK, 1','All of it',5,Y('VhUA0jf7tI8')],['v','Ch. 6.2: Numerical IK, 2','All of it',5,Y('24cXvgQl-nk')]],'You can explain why a fully stretched arm is a problem.'],
+['t','Reach any point you pick','Code inverse kinematics with your Jacobian. Test 20 random targets, including 3 out of reach.',[],'All reachable targets land within 1 mm. The others fail without crashing.']]},
+{p:0,s:'Reach',t:'Drive the arm to a target',why:'Now join both halves: math finds the joint angles, feedback drives the motors there. Real arms work this way under every AI model.',skip:'Chapter 11 videos on velocity inputs, force control and hybrid control.',d:[
+['w','Control for arms','Same P + D idea as day 2, now on joints. Gravity and inertia are the new enemies.',[['v','Ch. 11.1: Control System Overview','All of it',3,Y('mGuDXlZEoSc')],['v','Ch. 11.2.2.2: Second-Order Error','All of it',6,Y('4zOGHJWuxlg')],['v','Ch. 11.4: Torque Inputs, 1','All of it',4,Y('HAVBtupm8zM')],['v','Ch. 11.4: Torque Inputs, 2','All of it',6,Y('992hdsGgVlE')]],'You can say what overdamped looks like.'],
+['c','PD on both joints','Drive a MuJoCo arm to two joint angles. Then change the gains and watch it overshoot.',[['r','Reacher page','Only Action Space and Observation Space',8,GY+'reacher/']],'Joint error drops to about 0.',`import numpy as np, gymnasium as gym
+env = gym.make("Reacher-v5"); env.reset(seed=0); sim = env.unwrapped
+goal = np.array([0.8, -1.0])              # joint angles you want
+for t in range(200):
+    q, qd = sim.data.qpos[:2], sim.data.qvel[:2]
+    env.step(np.clip(1.0 * (goal - q) - 0.1 * qd, -1, 1))
+print("error:", np.round(goal - sim.data.qpos[:2], 3))`],
+['c','Join inverse kinematics and PD','Read the red target\'s position, turn it into angles with your inverse kinematics code, drive there.',[],'The fingertip reaches the target on 10 seeds in a row.'],
+['c','Break it on purpose','Add sensor noise, then delay the action by 1, 3 and 5 steps. Real robots always have both.',[],'You know the delay at which it starts shaking.'],
+['c','Rebuild LQR with notes closed','Blank file, no copying, 90 minutes. Look something up only after 10 minutes stuck.',[],'It runs, and you know which line you forgot.'],
+['t','Checkpoint: control','Record a clip of the pole and the arm. Write 5 sentences on when LQR fails.',[],'Clip, code and 5 sentences are on GitHub.']]},
+{p:1,s:'Rewards',t:'Learn from reward',why:'LQR needed a model of the physics. RL finds a controller from reward alone, at the price of far more practice.',skip:'Sutton and Barto cover to cover. Use it only to look something up.',d:[
+['w','The language of RL','State, action, policy, return, value. You know Q-learning already, so this is a refresh.',[['v','Reinforcement Learning, by the Book','Mutual Information, all of it',18,Y('NFo9v_yKQXA')],['r','Spinning Up, Part 1','Key Concepts and Terminology, stop at the formalism',25,SU+'spinningup/rl_intro.html']],'You can define policy and value without looking.'],
+['c','Q-learning on a small grid','Copy the grid demo at the bottom of this page: goal, pits, 4 moves. Plot how many moves each try takes.',[],'It finds the shortest path, and you can show the learned values.'],
+['w','Where PPO and SAC fit','One family tree of algorithms, then the picture of how a policy gets nudged toward better actions.',[['r','Spinning Up, Part 2','The taxonomy figure and the text right under it',10,SU+'spinningup/rl_intro2.html'],['v','An Introduction to Policy Gradient Methods','Arxiv Insights, all of it',20,Y('5P7I-xPq8u8')]],'You can say what on-policy means.'],
+['w','The one derivation worth knowing','Watch it, then read it. Follow why good actions get more likely.',[['v','Policy Gradient Methods','Mutual Information, all of it',29,Y('e20EY4tFC_Q')],['r','Spinning Up, Part 3','"Deriving the Simplest Policy Gradient" and "Don\'t Let the Past Distract You" only',20,SU+'spinningup/rl_intro3.html']],'You can explain the update in plain words.'],
+['c','PPO on your own pendulum','Same pendulum as day 1. This took about a minute of training on a plain 2-core CPU, so your Mac is fine.',[['v','Getting Started with Stable Baselines3','Johnny Code, all of it',13,Y('OqvXHi_QtT0')]],'PPO reaches 1,000 out of 1,000.',`from stable_baselines3 import PPO
+from stable_baselines3.common.evaluation import evaluate_policy
+model = PPO("MlpPolicy", "InvertedPendulum-v5", verbose=1, seed=0)
+model.learn(100_000)
+print(evaluate_policy(model, model.get_env(), n_eval_episodes=10))
+model.save("ppo_pendulum")`,'pip install stable-baselines3'],
+['t','PPO vs LQR','Compare practice needed, cart position and smoothness of the force. Both balance, but they don\'t behave the same.',[],'One chart and one sentence on what PPO ignores.']]},
+{p:1,s:'PPO',t:'Break the reward',why:'RL gives you what you rewarded, not what you meant. Seeing that yourself is worth more than another algorithm.',skip:'TRPO math, multi-agent RL, Atari.',d:[
+['w','How PPO works','Small safe steps: improve the policy, but clip the change so one bad batch can\'t wreck it.',[['v','Proximal Policy Optimization Explained','Edan Meyer, all of it',18,Y('HrapVFNBN64')],['r','Spinning Up: PPO','Quick Facts, Key Equations, Pseudocode. Stop at Documentation.',15,SU+'algorithms/ppo.html']],'You can explain clipping with a drawing.'],
+['w','Why RL is noisy, and two fixes','Berkeley\'s lecture. Part 3 covers reward-to-go and baselines, which every modern method uses.',[['v','CS 285 Lecture 5, Part 1','All of it',14,Y('GKoKNYaBvM0')],['v','CS 285 Lecture 5, Part 3','All of it',15,Y('VgdSubQN35g')]],'You can say what a baseline does.'],
+['c','Change the reward','Pay for speed, then pay only for staying centered. Retrain each time and watch what it does.',[['v','Tweaking Custom Environment Rewards','sentdex, all of it',12,Y('yvwxbkKX9dc')]],'You caught it cheating at least once.'],
+['c','Three seeds, not one','Train the same setup with seeds 0, 1 and 2. Plot all three curves together.',[],'You\'d never trust a single RL run again.'],
+['c','Train on many pendulums','Set a random pole mass at every reset. This is domain randomization, the standard trick for moving from simulation to a real robot.',[],'It trains on masses from half to double.'],
+['t','Test on poles it never saw','Run LQR, plain PPO and randomized PPO on lighter and heavier poles.',[],'One chart: pole mass across, steps survived up, 3 lines.']]},
+{p:1,s:'RL arm',t:'Teach the arm to reach',why:'Same arm you controlled earlier, no kinematics given. You\'ll see when learning is worth it and when math simply wins.',skip:'Isaac Lab and humanoids. They need a big GPU and teach nothing extra here.',d:[
+['w','SAC, the robot favorite','It reuses old experience, so it needs less practice than PPO. That matters when practice is slow.',[['v','Soft Actor-Critic: a beginner-friendly introduction','Yann Bouteiller, all of it',6,Y('LN29DDlHp1U')],['v','L5: DDPG and SAC','Pieter Abbeel, all of it',12,Y('pg-lKy7JIRk')]],'You can say why SAC uses less data than PPO.'],
+['c','SAC on Reacher','Swap PPO for SAC and InvertedPendulum for Reacher-v5. Log the final distance to the target.',[],'It beats random by a wide margin.'],
+['c','Tune one reward term','Change the control penalty only. Low makes it jerky, high makes it lazy.',[],'A small table: penalty, distance, jerkiness.'],
+['c','Add sensor noise','Same noise you gave the arm on day 11. Compare with your IK + PD controller.',[],'You know which one degrades faster.'],
+['c','Collect wins and failures','Save 5 clips where RL wins and 5 where it loses. Label each with one reason.',[],'10 labeled clips.'],
+['t','Checkpoint: RL','Write half a page: where RL beats control, where it loses, and what it cost in training steps.',[],'Half a page with your own charts on GitHub.']]},
+{p:2,s:'Copy',t:'Clone your own controller',why:'Most VLAs are trained by copying demonstrations. Here you build the smallest possible version of one.',skip:'Inverse RL and GAIL.',d:[
+['w','Copying, and why it drifts','The best single lecture for this phase. One small mistake leads somewhere the demos never went, so the next is bigger.',[['v','CS 285 Lecture 2, Part 1','All of it. Covers cloning, drift and DAgger.',24,Y('HUzyjOsd2PA')],['r','Robot Learning: A Tutorial','Section 4, the intro only. Stop at 4.1.',15,TUT]],'You can explain drift with a driving example.'],
+['c','Record 50 demos','Your IK + PD arm is the expert. Save (observation, action) at every step on 50 random targets.',[],'One file with 50 episodes in it.'],
+['c','Train the copy','A 2-layer PyTorch network: observation in, action out, mean squared error. Nothing fancy.',[],'Validation loss goes down and flattens.'],
+['c','Run the copy','Loss looks great, but does the arm reach? Plot expert and copy paths together.',[],'You found a target where it drifts off.'],
+['c','5, 20 or 50 demos','Retrain on each amount, same test targets. This is the data question every robot lab argues about.',[],'Three trained copies.'],
+['t','Success vs number of demos','Test each copy on 50 new targets.',[],'One chart: demos across, success rate up.']]},
+{p:2,s:'Fix drift',t:'Stop the snowball',why:'DAgger, action chunking and diffusion are three answers to the same drift. SmolVLA uses chunking too.',skip:'Diffusion math (tutorial 4.1.2) and training ACT from scratch.',d:[
+['w','When copying works anyway','Better data and better models can beat drift without asking the expert again.',[['v','CS 285 Lecture 2, Part 2','All of it',15,Y('988gLurg01U')],['r','DAgger paper','Only the algorithm box',10,'https://arxiv.org/abs/1011.0686']],'You can write DAgger as 4 steps.'],
+['c','Code DAgger','Let the copy drive, ask your expert what it would have done, add that to the data, retrain. Do 5 rounds.',[],'Drift shrinks each round.'],
+['w','ACT: predict many moves at once','Predicting a chunk of actions means fewer chances to drift. Ignore the variational part.',[['v','ALOHA and ACT','Hugging Face, talk by Alexander Soare',56,Y('ft73x0LfGpM')]],'You can say why chunks reduce drift.'],
+['w','Diffusion Policy, by its author','When two ways around an obstacle are both right, averaging them crashes. Diffusion picks one.',[['v','Diffusion Policy','Hugging Face, talk by Cheng Chi',60,Y('M03sZFfW-qU')]],'You can draw the two-ways-around problem.'],
+['c','Open real robot data','Load one public LeRobot dataset. Look at the camera frames, the actions and the task sentence.',[['r','Robot Learning: A Tutorial','Sections 1.1 and 1.2, with the code',20,TUT]],'You printed one sample and know every field.'],
+['t','Checkpoint: imitation','Draw why small errors snowball, then add your copy vs DAgger result.',[],'One drawing and one chart on GitHub.']]},
+{p:3,s:'Run it',t:'Run a real VLA',why:'Everything meets here: camera and words in, hand motion out, learned by copying. You run a trained model, you don\'t train one.',skip:'Fine-tuning, π0.5 and GR00T. Come back to them after this plan.',d:[
+['w','What a VLA is','Start with the big picture, then the small model you\'ll actually use.',[['v','What Are Vision-Language-Action Models?','Ilia, VLA Series Ep. 1',35,Y('8dZUOo5xWFw')],['v','SmolVLA: 450M Parameter VLA','Foundation Models For Robotics',7,Y('bIlEsJQiBIo')]],'You can draw it: images + words, model, actions.'],
+['w','OpenVLA, by its author','Watch at 1.25x. Listen for how actions become tokens, and for what fails.',[['v','OpenVLA','Hugging Face, talk by Moo Jin Kim',63,Y('-0s0v3q7mBk')]],'You know one way OpenVLA and SmolVLA differ.'],
+['c','Get a Linux GPU ready','LIBERO, the test kitchen for VLAs, doesn\'t run on a Mac. Use Colab or a rented GPU and save your setup steps in a script.',[['r','LeRobot: LIBERO','Installation and Single-suite evaluation only',10,LD+'libero']],'import libero works on the remote machine.'],
+['c','Run one task','One task, 5 episodes. If it complains about camera names, check the rename_map option in the SmolVLA docs.',[['r','SmolVLA checkpoint for LIBERO','Just the model id',2,'https://huggingface.co/HuggingFaceVLA/smolvla_libero'],['r','LeRobot: SmolVLA','The rename_map note',5,LD+'smolvla']],'You have a success rate and saved videos.',`# remote Linux GPU. Based on the LeRobot docs, not test-run yet.
+export MUJOCO_GL=egl
+lerobot-eval \\
+  --policy.path=HuggingFaceVLA/smolvla_libero \\
+  --env.type=libero --env.task=libero_object \\
+  --env.task_ids='[0]' \\
+  --eval.batch_size=1 --eval.n_episodes=5`],
+['w','Watch every episode','No skipping. For each one write what happened in 5 words.',[],'You can tell a bad grasp from a wrong object.'],
+['t','Your baseline','All 10 tasks in libero_object with 10 episodes each. Write down every setting, because settings change the score.',[['r','Success Rates Are Not Model Properties','Abstract and the main results table',15,'https://arxiv.org/pdf/2611.38676']],'A baseline number you can reproduce twice.']]},
+{p:3,s:'Reword',t:'Change only the words',why:'This is your own research question: does the robot still understand when you say it differently? Same scene, same start, new sentence.',skip:'Changing camera, lighting or objects. One variable only.',d:[
+['c','Write the rewordings','5 per task: synonym, new word order, longer, vaguer, and as a question. A person must still pick the same object.',[['r','LIBERO-plus','Skim it. It also varies instructions, so know how yours differs.',10,LD+'libero_plus'],['r','Your repo','Put the list here',2,'https://github.com/sudoberlin/vla-phrasing-brittleness']],'50 sentences in one file.'],
+['c','Swap the sentence in','LeRobot passes the instruction as task_description. Find it in src/lerobot/sim/integrations/libero.py and replace it with yours.',[],'The log prints your sentence, not the original.'],
+['c','Run the first half','Same seeds and settings as your baseline. Save every video.',[],'Tasks 1 to 5 done.'],
+['c','Run the second half','While it runs, write the method section of your README.',[],'Tasks 6 to 10 done.'],
+['w','Name each failure','Four labels: wrong object, missed grasp, didn\'t move, ran out of time.',[],'Every failed episode has one label.'],
+['t','The main table','Rows are rewording types, columns are success and failure label. Put the episode count in every cell.',[],'You can point at the rewording that hurts most.']]},
+{p:3,s:'Publish',t:'Show the result',why:'A small finished study beats a big unfinished one. This is the link you send people.',skip:'New experiments. If you get an idea, write it under "Next".',d:[
+['c','Make the numbers solid','Rerun the baseline and the worst rewording with at least 20 episodes per task.',[],'The gap is still there, or you honestly report that it isn\'t.'],
+['c','One main chart','Success for each rewording type, with error bars. The title states the finding.',[],'A stranger gets it in 5 seconds.'],
+['c','Three failure clips','Pick the clearest ones. Put the sentence under each.',[],'3 GIFs in the README.'],
+['c','Write the README','Question, method, chart, clips, limits, how to run it. In that order.',[],'Someone else could rerun it.'],
+['r','Cut it down','Read it aloud. Remove every sentence that doesn\'t help the reader.',[],'One screen before the first scroll.'],
+['t','Publish','Push it, pin the repo, add it to your site and CV.',[],'The link is live. You finished.']]}];
+const K={v:'<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 13l15 9-15 9z" fill="currentColor"/>',r:'<path d="M22 11C16 6 9 6 4 8v27c5-2 12-2 18 3 6-5 13-5 18-3V8c-5-2-12-2-18 3zM22 11v27" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>'};
+const T=['Control','Reinforcement learning','Imitation learning','Vision-language-action (VLA)'];
+// one unit = half a day; ids stay w1d1..w12d6 so saved ticks keep working
+const U=W.flatMap((k,w)=>k.d.map((x,d)=>({id:`w${w+1}d${d+1}`,p:k.p,wk:k,x})));const N=36,day=n=>[U[2*n-2],U[2*n-1]];
+const date=n=>{const i=n-1;return new Date(2026,11,28+7*Math.floor(i/6)+i%6)},fmt=(n,o)=>date(n).toLocaleDateString('en-US',o);
+const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let done={},cur=1,view='day';const full=n=>day(n).every(u=>done[u.id]);const now=()=>{for(let n=1;n<=N;n++)if(!full(n))return n;return N};
+function part(u,i){const[t,h,say,res,ok,code,pip]=u.x,m=res.reduce((a,r)=>a+r[3],0),v=res.some(r=>r[0]==='v'),rd=res.some(r=>r[0]==='r');
+return`<section class="part" data-u="${u.id}"><p class="small">${i?'Second half of the day':'First half of the day'}</p><h2>${esc(h)}</h2><ol>${res.length?`<li class="st"><div><h3>${v&&rd?'Watch and read':v?'Watch':'Read'} (${m} min)</h3>${res.map(([q,n,p,mi,l])=>`<a class="lk" href="${l}" target="_blank" rel="noopener"><svg viewBox="0 0 44 44" aria-hidden="true">${K[q]}</svg><span><b>${esc(n)}</b><span>${esc(p)}</span></span><i>${mi} min</i></a>`).join('')}</div></li>`:''}<li class="st"><div><h3>${t==='c'?'Build':t==='t'?'Test yourself':'What to take from it'}</h3><p>${esc(say)}</p>${code?`<div class="cb"><span>${pip?`Install first: <code>${esc(pip)}</code>`:'Starter code'}</span><button data-c="${u.id}">Copy</button></div><pre tabindex="0">${esc(code)}</pre>`:''}</div></li><li class="st"><div><h3>You're done when</h3><p>${esc(ok)}</p></div></li></ol><button class="fin" data-k="${u.id}"></button></section>`}
+function openDay(n){cur=n;view='day';const d=day(n),[a]=d;$('dn').textContent='Day '+n;$('di').textContent=`${T[a.p]}. Planned for ${fmt(n,{weekday:'long',month:'long',day:'numeric'})}, 6 hours.`;
+$('parts').innerHTML=d.map(part).join('')+`<p class="tip"><b>Skip:</b> ${esc(a.wk.skip)}</p>`;document.querySelectorAll('.demo').forEach(e=>e.hidden=!(U.findIndex(u=>u.p==e.dataset.t)===2*n-2));paint()}
+function paint(){const c=U.filter(u=>done[u.id]).length,n0=now();$('vday').hidden=view!=='day';$('vall').hidden=view!=='all';$('tday').setAttribute('aria-pressed',view==='day'&&cur===n0);$('tall').setAttribute('aria-pressed',view==='all');
+$('pb').style.width=c/72*100+'%';$('pt').textContent=c?`${Array.from({length:N},(_,i)=>i+1).filter(full).length} of 36 days finished`:'36 days in total, Monday to Saturday. Last day: '+fmt(36,{month:'long',day:'numeric'})+'.';
+document.querySelectorAll('.part').forEach((e,i)=>{const o=!!done[e.dataset.u],b=e.querySelector('.fin');e.classList.toggle('ok',o);b.setAttribute('aria-pressed',o);b.textContent=o?'Finished. Tap to undo':i?'I finished the second half':'I finished the first half'});
+$('prev').disabled=cur===1;$('next').disabled=cur===N;$('next').className=full(cur)?'go':'';
+$('list').innerHTML=T.map((t,p)=>{const ns=[];for(let n=1;n<=N;n++)if(day(n)[0].p===p)ns.push(n);const o={month:'short',day:'numeric'};return`<div class="tp"><h2>${t}</h2><span>${fmt(ns[0],o)} to ${fmt(ns.at(-1),o)}</span></div>`+ns.map(n=>{const d=day(n),k=d.filter(u=>done[u.id]).length;return`<button class="row${n===n0?' now':''}" data-n="${n}"><span><b>Day ${n}</b><small>${fmt(n,o)}</small></span><span>${d.map(u=>`<em>${esc(u.x[1])}</em>`).join('')}</span><span class="ck${k===2?' full':k?' half':''}" role="img" aria-label="${k} of 2 done"></span></button>`}).join('')}).join('')}
+const go=(n,push=true)=>{openDay(n);scrollTo(0,0);if(push)location.hash='day-'+n};
+function route(){const h=location.hash.slice(1),m=/^day-(\d+)$/.exec(h);if(h==='all'){view='all';paint()}else if(m&&+m[1]>=1&&+m[1]<=N){if(+m[1]!==cur||view!=='day')go(+m[1],false)}}
+$('tday').onclick=()=>go(now());$('tall').onclick=()=>{view='all';paint();scrollTo(0,0);location.hash='all'};$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(b=q('[data-k]'))tick(b.dataset.k);else if(b=q('[data-n]'))go(+b.dataset.n);else if(b=q('[data-c]'))navigator.clipboard.writeText(U.find(u=>u.id===b.dataset.c).x[5]).then(()=>b.textContent='Copied',()=>b.textContent='Select by hand')});
+// saving
+const cache=()=>{try{localStorage.setItem('rlp-done',JSON.stringify(done))}catch{}};try{done=JSON.parse(localStorage.getItem('rlp-done'))||{}}catch{}
+function tick(k){if(done[k])delete done[k];else done[k]=1;cache();paint()}
+openDay(now());route();
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const checks=(y,h)=>{let s='';for(let i=0;i<8;i++)for(let j=0;j<h/60;j++)if((i+j)%2)s+=`<rect x="${i*60}" y="${y+j*60}" width="60" height="60" fill="var(--floor2)"/>`;return s};
 
-    <header>
-      <h1>Learning</h1>
-      <p class="tagline">Robotics software, basic to intermediate. 16 weeks, 6 hours a day, Nov 23 2026 to Mar 14 2027.</p>
-    </header>
+// cart-pole, point mass on a rod; gains solved offline for this model
+{let m=2,z=[0,0,.12,0],out=0,run=!still,seen=true,last=0;const G=9.81,M=1,mp=.2,l=.6,S=95;
+const modes=[['Do nothing','It falls. Every time.'],['Watch the angle','The pole stays up, but the cart drifts off the rail.'],['Watch everything (LQR)','Pole up, cart centered. Now push it.']];
+$('cart').innerHTML=checks(240,60)+`<rect x="30" y="222" width="420" height="8" rx="4" fill="var(--ink)"/><rect x="26" y="206" width="8" height="30" fill="var(--ink)"/><rect x="446" y="206" width="8" height="30" fill="var(--ink)"/><path d="M240 232v14" stroke="var(--go)" stroke-width="5"/><g id="cg"><rect x="-38" y="-34" width="76" height="28" rx="6" fill="var(--orange)"/><circle cx="-22" cy="-4" r="9" fill="var(--ink)"/><circle cx="22" cy="-4" r="9" fill="var(--ink)"/><g id="cp"><path d="M0 0V-140" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><circle cy="-140" r="17" fill="var(--go)"/></g></g>`;
+$('cm').innerHTML=modes.map((x,i)=>`<button id="cm${i}">${x[0]}</button>`).join('')+'<button id="push">Push it</button>';
+const draw=()=>{$('cg').setAttribute('transform',`translate(${240+z[0]*S} 224)`);$('cp').setAttribute('transform',`translate(0 -34) rotate(${z[2]*57.3})`)};
+const set=i=>{m=i;z=[0,0,i?.12:.04,0];out=0;run=true;modes.forEach((x,j)=>$('cm'+j).setAttribute('aria-pressed',j===i));$('cs').textContent=modes[i][1];draw()};
+const step=h=>{const[x,v,t,w]=z,s=Math.sin(t),c=Math.cos(t);let F=m===0?0:47.46*t+11.21*w+(m===2?3.65*x+5.76*v:0);F=Math.max(-25,Math.min(25,F));const T=M+mp,a=(G*s-c*(F+mp*l*w*w*s)/T)/(l*(1-mp*c*c/T)),b=(F+mp*l*(w*w*s-a*c))/T;z=[x+h*v,v+h*b,t+h*w,w+h*a].map((q,i)=>i===0?x+h*(v+h*b):i===2?t+h*(w+h*a):q);
+ if(Math.abs(z[2])>1.5){z[2]=Math.sign(z[2])*1.5;out||=1}if(Math.abs(z[0])>1.78){z[0]=Math.sign(z[0])*1.78;out||=1}};
+modes.forEach((_,i)=>$('cm'+i).onclick=()=>set(i));$('push').onclick=()=>{if(out)set(m);run=true;z[3]+=1.1};
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('cart'));
+const loop=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;if(run&&seen){if(out){out+=dt;if(out>2.6)set(m)}else for(let i=0;i<8;i++)if(!out)step(dt/8);draw()}requestAnimationFrame(loop)};
+set(2);run=!still;requestAnimationFrame(loop);}
 
-    <section class="progress-panel" aria-label="Progress">
-      <div class="progress-head">
-        <span id="overall-label">0 of 0 done</span>
-        <span id="current-week" class="muted"></span>
-      </div>
-      <div class="bar" role="progressbar" aria-labelledby="overall-label"><span id="overall-bar"></span></div>
-      <ul id="phase-progress" class="phase-progress"></ul>
-      <p class="progress-tools">
-        <button type="button" id="jump">Go to this week</button>
-        <button type="button" id="export">Export progress</button>
-        <label class="import-label">Import<input type="file" id="import" accept="application/json" hidden></label>
-        <button type="button" id="reset" class="danger">Reset</button>
-      </p>
-      <p class="note">Ticks and notes save in this browser. Export a file to move them to another computer.</p>
-    </section>
+// Q-learning
+{const C=6,R=4,goal=5,pits=[8,9,16],st=18,D=[[0,-1],[1,0],[0,1],[-1,0]];let Q,n,best,path=[];
+const mv=(s,a)=>{const x=s%C+D[a][0],y=(s/C|0)+D[a][1];return x<0||y<0||x>=C||y>=R?s:y*C+x},arg=s=>{const m=Math.max(...Q[s]),o=[0,1,2,3].filter(a=>Q[s][a]===m);return o[Math.random()*o.length|0]};
+const ep=()=>{let s=st;path=[s];for(let i=0;i<60;i++){const a=Math.random()*100<+$('eps').value?Math.random()*4|0:arg(s),t=mv(s,a),end=t===goal||pits.includes(t),r=t===goal?1:pits.includes(t)?-1:-.02;Q[s][a]+=.5*(r+(end?0:.95*Math.max(...Q[t]))-Q[s][a]);s=t;path.push(s);if(end)break}n++};
+const show=()=>{const e=path[path.length-1],xy=s=>[s%C*80+40,(s/C|0)*80+40];let h='';for(let s=0;s<24;s++){const[x,y]=xy(s),v=Math.max(...Q[s]),p=pits.includes(s);h+=`<rect x="${x-38}" y="${y-38}" width="76" height="76" rx="6" fill="${p?'var(--ink)':s===goal?'var(--go)':'var(--floor2)'}"/>`;if(!p&&s!==goal){if(v>0)h+=`<rect x="${x-38}" y="${y-38}" width="76" height="76" rx="6" fill="var(--orange)" opacity="${Math.min(1,v)}"/>`;if(v>0)h+=`<path d="M0 14V-12M-9 -4L0 -14L9 -4" transform="translate(${x} ${y}) rotate(${Q[s].indexOf(v)*90})" fill="none" stroke="var(--ink)" stroke-width="5"/>`}
+ if(p)h+=`<path d="M${x-13} ${y-13}l26 26m0-26l-26 26" stroke="var(--bg)" stroke-width="6"/>`;if(s===goal)h+=`<text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" fill="var(--onGo)">Goal</text>`}
+ h+=`<path d="M${path.map(s=>xy(s).join(' ')).join('L')}" fill="none" stroke="var(--go)" stroke-width="5" stroke-linejoin="round" opacity=".8"/>`;const[x,y]=xy(st);h+=`<rect x="${x-17}" y="${y-15}" width="34" height="30" rx="7" fill="var(--ink)"/><circle cx="${x-7}" cy="${y-2}" r="4" fill="var(--bg)"/><circle cx="${x+7}" cy="${y-2}" r="4" fill="var(--bg)"/>`;$('grid').innerHTML=h;
+ $('rs').textContent=n?`Try ${n}: ${e===goal?`reached the goal in ${path.length-1} moves. Shortest is 8.`:pits.includes(e)?'fell in a pit. Lesson stored.':'ran out of time.'}`:'It knows nothing yet. Press 50 tries.'};
+const reset=()=>{Q=Array.from({length:24},()=>[0,0,0,0]);n=0;path=[st]};
+$('r1').onclick=()=>{ep();show()};$('r50').onclick=()=>{for(let i=0;i<50;i++)ep();show()};$('r0').onclick=()=>{reset();show()};$('eps').oninput=e=>$('epv').textContent=e.target.value+'%';$('epv').textContent=$('eps').value+'%';reset();for(let i=0;i<12;i++)ep();show()}
 
-    <section id="plan">
-      <h2>How the plan works</h2>
-      <p>Most of the time goes into building with C++ and Python in ROS 2, MoveIt, Nav2, perception pipelines, simulators and robot learning frameworks. Everything runs in simulation, with no electronics. A 30 minute math thread (transforms, kinematics, Jacobians, control) runs alongside weeks 1 to 8.</p>
-      <ul class="timeline">
-        <li><span class="when">1.5 h</span><div><strong>Concept.</strong> Official docs, tutorial or lecture for the day's topic.</div></li>
-        <li><span class="when">3 h</span><div><strong>Build.</strong> Write the node, plugin or pipeline myself, in C++ where the ecosystem uses C++.</div></li>
-        <li><span class="when">0.5 h</span><div><strong>Read real code.</strong> Source from MoveIt 2, Nav2, ros2_control or LeRobot.</div></li>
-        <li><span class="when">1 h</span><div><strong>Math thread and log.</strong> Modern Robotics in weeks 1 to 8, then a short log entry and a push to GitHub.</div></li>
-      </ul>
-      <p class="muted small">Sunday is for the weekly deliverable, its README and a short demo GIF.</p>
-    </section>
+// imitation toy: correction only works inside the band the demos covered
+{const Y=x=>150+55*Math.sin(x*6.2);const f=()=>{const n=+$('demos').value,b=8+n*.75;$('dv').textContent=n;let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647-.5;let ok=0,h=checks(0,300);
+ const pts=[...Array(61)].map((_,i)=>i/60),line=o=>pts.map(x=>`${30+x*420} ${Y(x)+o}`);h+=`<path d="M${line(-b).join('L')}L${line(b).reverse().join('L')}Z" fill="var(--orange)" opacity=".45"/>`;
+ for(let k=0;k<20;k++){let d=0,p=[],bad=false;for(const x of pts){p.push(`${30+x*420} ${Y(x)+d}`);d+=rnd()*13;if(Math.abs(d)<b&&!bad)d*=.86;else{bad=true;d*=1.09}if(Math.abs(d)>125)break}if(!bad)ok++;h+=`<path d="M${p.join('L')}" fill="none" stroke="var(--go)" stroke-width="2.5" opacity="${bad?1:.45}"/>`}
+ h+=`<path d="M${line(0).join('L')}" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><text x="22" y="284" font-size="19" fill="var(--ink)">Thick: expert</text><text x="458" y="284" text-anchor="end" font-size="19" fill="var(--go)">Thin: 20 copies</text>`;$('il').innerHTML=h;$('is').textContent=`${ok} of 20 copies stay on the path. The orange band is what the demos covered.`};$('demos').oninput=f;f()}
 
-    <section id="weeks">
-      <h2>Weeks</h2>
-      <div id="week-list"></div>
-    </section>
-
-    <section id="checkpoints">
-      <h2>Checkpoints</h2>
-      <p>A checkpoint passes when I can do it from an empty workspace with no tutorials open.</p>
-      <div id="checkpoint-list"></div>
-    </section>
-
-    <section id="resources">
-      <h2>Core resources</h2>
-      <ul class="timeline">
-        <li><span class="when">Book</span><div><a href="https://hades.mech.northwestern.edu/index.php/Modern_Robotics">Modern Robotics</a>, Lynch and Park. Free PDF, the math thread for weeks 1 to 8.</div></li>
-        <li><span class="when">Docs</span><div><a href="https://docs.ros.org/en/jazzy/">ROS 2 Jazzy</a>, <a href="https://control.ros.org/jazzy/index.html">ros2_control</a>, <a href="https://moveit.picknik.ai/main/index.html">MoveIt 2</a>, <a href="https://docs.nav2.org/jazzy/">Nav2</a>, <a href="https://gazebosim.org/docs/harmonic/getstarted/">Gazebo Harmonic</a>.</div></li>
-        <li><span class="when">Video</span><div><a href="https://www.youtube.com/@ArticulatedRobotics">Articulated Robotics</a> for ROS 2, <a href="https://www.youtube.com/@BrianDouglas">Brian Douglas</a> and <a href="https://www.youtube.com/@Eigensteve">Steve Brunton</a> for control, <a href="https://www.youtube.com/@CyrillStachniss">Cyrill Stachniss</a> for SLAM.</div></li>
-        <li><span class="when">Course</span><div><a href="https://rail.eecs.berkeley.edu/deeprlcourse/">Berkeley CS 285</a> for deep RL, <a href="https://spinningup.openai.com/">Spinning Up</a> as the short version.</div></li>
-        <li><span class="when">Learning</span><div><a href="https://huggingface.co/docs/lerobot">LeRobot</a>, <a href="https://mujoco.readthedocs.io/">MuJoCo</a>, <a href="https://isaac-sim.github.io/IsaacLab/">Isaac Lab</a>, <a href="https://stable-baselines3.readthedocs.io/">Stable-Baselines3</a>.</div></li>
-      </ul>
-      <p class="muted small">Each week also lists its own docs, videos, repos and papers. Video entries without a channel open a YouTube search, since specific videos move around.</p>
-    </section>
-
-    <footer>
-      <p><a href="../">Back to home</a></p>
-      <p>&copy; 2026 Shubham Singh</p>
-    </footer>
-
-  </main>
-
-  <script>
-  (function () {
-    var START = new Date(2026, 10, 23); // Mon Nov 23 2026
-
-    var PHASES = [
-      { name: "C++ and ROS 2 foundations", weeks: [1, 2] },
-      { name: "Manipulation software", weeks: [3, 4, 5] },
-      { name: "Perception and navigation", weeks: [6, 7, 8] },
-      { name: "Systems engineering", weeks: [9, 10] },
-      { name: "Robot learning software", weeks: [11, 12, 13, 14] },
-      { name: "Deployment and capstone", weeks: [15, 16] }
-    ];
-
-    var WEEKS = [
-      { n: 1, res: [{"t": "Docs", "l": "learncpp.com (modern C++ refresher)", "u": "https://www.learncpp.com/"}, {"t": "Docs", "l": "CMake official tutorial", "u": "https://cmake.org/cmake/help/latest/guide/tutorial/index.html"}, {"t": "Docs", "l": "Eigen geometry module", "u": "https://eigen.tuxfamily.org/dox/group__TutorialGeometry.html"}, {"t": "Docs", "l": "GoogleTest primer", "u": "https://google.github.io/googletest/primer.html"}, {"t": "Video", "l": "CppCon Back to Basics talks", "u": "https://www.youtube.com/results?search_query=CppCon+Back+to+Basics"}, {"t": "Book", "l": "Modern Robotics ch 3 (free PDF)", "u": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"}, {"t": "Video", "l": "Modern Robotics lectures, Kevin Lynch", "u": "https://www.youtube.com/results?search_query=Modern+Robotics+Kevin+Lynch+chapter+3"}], title: "Modern C++ for robotics", math: "MR ch 3, rigid-body motion",
-        items: ["C++17 refresh: RAII, smart pointers, move semantics, optional and variant",
-                "Templates and lambdas, the parts ROS 2 code uses",
-                "CMake targets, find_package, install rules, gtest",
-                "Eigen: Isometry3d, Quaterniond, aliasing and alignment pitfalls",
-                "Threads, mutexes, atomics, no allocation in real-time loops"],
-        deliverable: "SE(3) library in C++ (compose, invert, exp/log, interpolation), tested against Python modern_robotics" },
-      { n: 2, res: [{"t": "Docs", "l": "ROS 2 Jazzy tutorials", "u": "https://docs.ros.org/en/jazzy/Tutorials.html"}, {"t": "Docs", "l": "Executors and callback groups", "u": "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html"}, {"t": "Docs", "l": "QoS settings", "u": "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html"}, {"t": "Video", "l": "Articulated Robotics (ROS 2 from scratch)", "u": "https://www.youtube.com/@ArticulatedRobotics"}, {"t": "Repo", "l": "industrial_ci (CI for ROS packages)", "u": "https://github.com/ros-industrial/industrial_ci"}, {"t": "Video", "l": "Modern Robotics lectures, ch 4", "u": "https://www.youtube.com/results?search_query=Modern+Robotics+Kevin+Lynch+forward+kinematics"}], title: "ROS 2 core", math: "MR ch 4, forward kinematics",
-        items: ["Nodes, topics, executors, callback groups (rclcpp and rclpy)",
-                "Services and actions, an action server in C++",
-                "Parameters, Python launch files, namespaces, remapping",
-                "QoS profiles, best-effort for sensor data",
-                "colcon, package layout, custom interfaces"],
-        deliverable: "3-node package (sensor sim, filter, monitor with an action) with GitHub Actions CI" },
-      { n: 3, res: [{"t": "Docs", "l": "URDF tutorials", "u": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/URDF-Main.html"}, {"t": "Docs", "l": "tf2 tutorials", "u": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html"}, {"t": "Docs", "l": "Pinocchio docs", "u": "https://stack-of-tasks.github.io/pinocchio/"}, {"t": "Video", "l": "Articulated Robotics on URDF", "u": "https://www.youtube.com/results?search_query=Articulated+Robotics+URDF"}, {"t": "Video", "l": "Modern Robotics lectures, Jacobians and IK", "u": "https://www.youtube.com/results?search_query=Modern+Robotics+Kevin+Lynch+inverse+kinematics"}], title: "Robot description and kinematics in code", math: "MR ch 5-6, Jacobians and IK",
-        items: ["URDF and xacro: links, joints, inertia, collision vs visual",
-                "robot_state_publisher, tf2 listeners and broadcasters in C++",
-                "KDL and Pinocchio: FK and Jacobians from a URDF",
-                "Numerical IK, damped least squares, KDL vs TRAC-IK",
-                "Read robot_state_publisher source"],
-        deliverable: "6-DOF arm URDF and my own IK node, checked against Pinocchio" },
-      { n: 4, res: [{"t": "Docs", "l": "ros2_control docs", "u": "https://control.ros.org/jazzy/index.html"}, {"t": "Repo", "l": "ros2_control_demos", "u": "https://github.com/ros-controls/ros2_control_demos"}, {"t": "Docs", "l": "Gazebo Harmonic getting started", "u": "https://gazebosim.org/docs/harmonic/getstarted/"}, {"t": "Video", "l": "Brian Douglas on PID and control", "u": "https://www.youtube.com/@BrianDouglas"}, {"t": "Video", "l": "Articulated Robotics on ros2_control", "u": "https://www.youtube.com/results?search_query=Articulated+Robotics+ros2_control"}], title: "ros2_control and Gazebo", math: "MR ch 11.1-11.4, joint control",
-        items: ["ros2_control architecture, hardware interfaces, controller manager",
-                "Gazebo Harmonic + gz_ros2_control, spawn the arm",
-                "joint_trajectory_controller, sending trajectories from code",
-                "PID in a control loop: gains, rates, jitter",
-                "Controller plugin in C++ with pluginlib"],
-        deliverable: "Custom PD + gravity compensation controller plugin in Gazebo, with step-response plots" },
-      { n: 5, res: [{"t": "Docs", "l": "MoveIt 2 tutorials", "u": "https://moveit.picknik.ai/main/index.html"}, {"t": "Docs", "l": "Pick and place with MoveIt Task Constructor", "u": "https://moveit.picknik.ai/main/doc/tutorials/pick_and_place_with_moveit_task_constructor/pick_and_place_with_moveit_task_constructor.html"}, {"t": "Docs", "l": "OMPL planners", "u": "https://ompl.kavrakilab.org/"}, {"t": "Video", "l": "MoveIt 2 tutorials and ROSCon talks", "u": "https://www.youtube.com/results?search_query=MoveIt+2+tutorial"}], title: "MoveIt 2", math: "MR ch 9-10 skim, trajectories and planning",
-        items: ["MoveIt architecture, SRDF, Setup Assistant",
-                "Planning scene, collision objects, MoveGroupInterface in C++",
-                "OMPL planners (RRT-Connect, PRM) and their settings",
-                "Cartesian paths, time parameterization, MoveIt Servo",
-                "MoveIt Task Constructor"],
-        deliverable: "Pick-and-place of 3 blocks in Gazebo with MTC, robust to block positions" },
-      { n: 6, res: [{"t": "Docs", "l": "OpenCV camera calibration", "u": "https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html"}, {"t": "Docs", "l": "Open3D docs", "u": "https://www.open3d.org/docs/release/"}, {"t": "Docs", "l": "ONNX Runtime C++ API", "u": "https://onnxruntime.ai/docs/get-started/with-cpp.html"}, {"t": "Repo", "l": "apriltag_ros", "u": "https://github.com/christianrauch/apriltag_ros"}, {"t": "Video", "l": "First Principles of Computer Vision (Shree Nayar)", "u": "https://www.youtube.com/@firstprinciplesofcomputerv3258"}], title: "Perception pipelines", math: "Camera model and projection",
-        items: ["image_transport, cv_bridge, camera_info, calibration",
-                "Depth to point cloud, PCL/Open3D filtering, plane segmentation",
-                "AprilTag detection, hand-eye calibration",
-                "YOLO or segmentation in a C++ node with ONNX Runtime",
-                "message_filters sync, latency measurement"],
-        deliverable: "Node that detects objects, publishes 3D poses on tf and feeds the week-5 pick-and-place" },
-      { n: 7, res: [{"t": "Repo", "l": "robot_localization", "u": "https://github.com/cra-ros-pkg/robot_localization"}, {"t": "Repo", "l": "slam_toolbox", "u": "https://github.com/SteveMacenski/slam_toolbox"}, {"t": "Docs", "l": "Nav2 with SLAM tutorial", "u": "https://docs.nav2.org/jazzy/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/"}, {"t": "Book", "l": "Kalman and Bayesian Filters in Python (free notebooks)", "u": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python"}, {"t": "Video", "l": "Cyrill Stachniss: SLAM and state estimation", "u": "https://www.youtube.com/@CyrillStachniss"}], title: "Localization and SLAM", math: "Bayes filter and EKF equations",
-        items: ["Odometry, IMU, drift",
-                "Kalman filter and EKF in code, then robot_localization",
-                "Particle filters and AMCL",
-                "slam_toolbox mapping, loop closure, saving maps",
-                "Read slam_toolbox or robot_localization source"],
-        deliverable: "TurtleBot in Gazebo: fused odometry vs ground truth plot, plus a saved map" },
-      { n: 8, res: [{"t": "Docs", "l": "Nav2 getting started", "u": "https://docs.nav2.org/jazzy/getting_started/index.html"}, {"t": "Docs", "l": "Writing a Nav2 controller plugin", "u": "https://docs.nav2.org/jazzy/tutorials/plugin_tutorials/writing_new_controller_plugin/writing_new_controller_plugin/"}, {"t": "Video", "l": "Nav2 walkthroughs", "u": "https://www.youtube.com/results?search_query=Nav2+ROS+2+tutorial"}], title: "Nav2", math: "MR ch 13 skim, wheeled robots",
-        items: ["Nav2 architecture, lifecycle nodes, BT navigator",
-                "Costmaps and layers, inflation",
-                "Planners (NavFn, Smac) and controllers (DWB, RPP, MPPI)",
-                "Nav2 controller plugin in C++",
-                "Waypoint following, recovery behaviors"],
-        deliverable: "My own pure-pursuit controller plugin, compared to RPP on the same course" },
-      { n: 9, res: [{"t": "Docs", "l": "BehaviorTree.CPP", "u": "https://www.behaviortree.dev/"}, {"t": "Docs", "l": "Managed (lifecycle) nodes design", "u": "https://design.ros2.org/articles/node_lifecycle.html"}, {"t": "Docs", "l": "Node composition tutorial", "u": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Composition.html"}, {"t": "Video", "l": "ROSCon talks on behavior trees", "u": "https://www.youtube.com/results?search_query=ROSCon+behavior+trees"}], title: "Architecture", math: "",
-        items: ["BehaviorTree.CPP and Groot",
-                "State machines vs behavior trees",
-                "Lifecycle nodes, startup and shutdown order",
-                "Composition, zero-copy, DDS choice and tuning",
-                "Error handling, timeouts, watchdogs"],
-        deliverable: "Behavior tree that navigates to a table, detects an object and picks it" },
-      { n: 10, res: [{"t": "Docs", "l": "Testing in ROS 2", "u": "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Testing/Testing-Main.html"}, {"t": "Repo", "l": "ros2_tracing", "u": "https://github.com/ros2/ros2_tracing"}, {"t": "Docs", "l": "Foxglove docs", "u": "https://docs.foxglove.dev/"}, {"t": "Video", "l": "ROSCon talks on ROS 2 performance", "u": "https://www.youtube.com/results?search_query=ROSCon+ROS+2+performance+latency"}], title: "Testing, tooling and performance", math: "",
-        items: ["gtest, pytest, launch_testing",
-                "rosbag2 replay regression tests",
-                "Foxglove, RViz, structured logging",
-                "ros2_tracing, perf, callback latency, real-time Linux basics",
-                "Multi-stage Docker images, devcontainers"],
-        deliverable: "Test suite + Docker image for the week-9 system, CI green, latency report" },
-      { n: 11, res: [{"t": "Docs", "l": "MuJoCo docs", "u": "https://mujoco.readthedocs.io/"}, {"t": "Repo", "l": "MuJoCo Menagerie (robot models)", "u": "https://github.com/google-deepmind/mujoco_menagerie"}, {"t": "Docs", "l": "Gymnasium: create a custom env", "u": "https://gymnasium.farama.org/introduction/create_custom_env/"}, {"t": "Docs", "l": "Isaac Lab docs", "u": "https://isaac-sim.github.io/IsaacLab/"}], title: "Simulation for learning", math: "",
-        items: ["MuJoCo Python API, MJCF, Menagerie",
-                "Gymnasium env API, a custom env",
-                "Isaac Lab overview, GPU-parallel sim (cloud GPU)",
-                "Domain randomization, observation and action design",
-                "Vectorized envs, throughput benchmarks"],
-        deliverable: "My own Gymnasium env for a Franka push or reach task, with tests" },
-      { n: 12, res: [{"t": "Docs", "l": "Stable-Baselines3", "u": "https://stable-baselines3.readthedocs.io/"}, {"t": "Docs", "l": "OpenAI Spinning Up", "u": "https://spinningup.openai.com/"}, {"t": "Course", "l": "Berkeley CS 285 Deep RL", "u": "https://rail.eecs.berkeley.edu/deeprlcourse/"}, {"t": "Video", "l": "CS 285 lectures", "u": "https://www.youtube.com/results?search_query=CS+285+Sergey+Levine+lecture"}, {"t": "Docs", "l": "PyTorch ONNX export", "u": "https://docs.pytorch.org/docs/stable/onnx.html"}, {"t": "Video", "l": "Steve Brunton on control and RL", "u": "https://www.youtube.com/@Eigensteve"}], title: "RL from training to deployment", math: "",
-        items: ["PPO and SAC in Stable-Baselines3",
-                "Reward design, W&B or TensorBoard logging",
-                "Training runs and sweeps on the week-11 env",
-                "Export to ONNX or TorchScript",
-                "ROS 2 node running the policy at a fixed rate"],
-        deliverable: "Trained policy driving the arm in Gazebo through ros2_control" },
-      { n: 13, res: [{"t": "Docs", "l": "LeRobot docs", "u": "https://huggingface.co/docs/lerobot"}, {"t": "Repo", "l": "LeRobot", "u": "https://github.com/huggingface/lerobot"}, {"t": "Paper", "l": "ACT / ALOHA", "u": "https://tonyzhaozh.github.io/aloha/"}, {"t": "Paper", "l": "Diffusion Policy", "u": "https://diffusion-policy.cs.columbia.edu/"}, {"t": "Video", "l": "LeRobot tutorials", "u": "https://www.youtube.com/results?search_query=LeRobot+Hugging+Face+tutorial"}], title: "Imitation learning with LeRobot", math: "",
-        items: ["Behavior cloning, covariate shift, ACT paper",
-                "Diffusion Policy paper, action chunking",
-                "LeRobot datasets, recording sim demos",
-                "Training ACT and Diffusion Policy",
-                "Eval harness: success rate vs number of demos"],
-        deliverable: "Results table and plots, policy wrapped in a ROS 2 node" },
-      { n: 14, res: [{"t": "Paper", "l": "OpenVLA", "u": "https://openvla.github.io/"}, {"t": "Repo", "l": "OpenVLA code", "u": "https://github.com/openvla/openvla"}, {"t": "Paper", "l": "Octo", "u": "https://octo-models.github.io/"}, {"t": "Paper", "l": "RT-2", "u": "https://robotics-transformer2.github.io/"}, {"t": "Paper", "l": "pi-0 (Physical Intelligence)", "u": "https://www.physicalintelligence.company/blog/pi0"}, {"t": "Docs", "l": "LIBERO benchmark", "u": "https://libero-project.github.io/"}], title: "VLAs as software components", math: "",
-        items: ["RT-2, OpenVLA, Octo, pi-0: inputs, outputs, control rates",
-                "OpenVLA inference on a cloud GPU (LIBERO or SimplerEnv)",
-                "Model serving (FastAPI or gRPC), batching, latency",
-                "ROS 2 action server: instruction in, actions streamed out"],
-        deliverable: "vla-phrasing-brittleness extended with measured results under paraphrased instructions" },
-      { n: 15, res: [{"t": "Docs", "l": "TensorRT docs", "u": "https://docs.nvidia.com/deeplearning/tensorrt/"}, {"t": "Docs", "l": "ONNX Runtime quantization", "u": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html"}, {"t": "Docs", "l": "Jetson AI Lab", "u": "https://www.jetson-ai-lab.com/"}], title: "Edge deployment", math: "",
-        items: ["Latency budgets: policy loop vs control loop",
-                "ONNX Runtime, TensorRT, FP16 and INT8",
-                "Jetson-class constraints, multi-arch Docker",
-                "Benchmark week-12 and week-13 policies before and after"],
-        deliverable: "Write-up with latency and accuracy tables" },
-      { n: 16, res: [{"t": "Docs", "l": "Nav2 + MoveIt docs (above)", "u": "https://docs.nav2.org/jazzy/"}, {"t": "Video", "l": "Articulated Robotics (full robot builds)", "u": "https://www.youtube.com/@ArticulatedRobotics"}], title: "Capstone", math: "",
-        items: ["Integrate the pieces from weeks 5 to 13",
-                "Failure cases, retries, logging",
-                "2-minute demo video",
-                "README with architecture diagram and results"],
-        deliverable: "Mobile manipulator stack in Gazebo, end to end, in Docker with CI, added to this site" }
-    ];
-
-    var CHECKPOINTS = [
-      { after: 2, text: "Write a C++ ROS 2 action server and client from scratch in 45 minutes. Explain executors and callback groups." },
-      { after: 5, text: "Bring up an arm in Gazebo with ros2_control and plan a MoveIt motion in under 2 hours. Explain the Jacobian and why IK fails near singularities." },
-      { after: 8, text: "Debug a broken tf tree from a rosbag. Explain how Nav2's planner, controller and costmaps interact." },
-      { after: 10, text: "Show a failing integration test, fix it, get CI green. Explain my QoS and DDS choices." },
-      { after: 14, text: "Explain the path from a training run to a policy in a ROS 2 node: export format, control rate, latency." },
-      { after: 16, text: "Walk someone through the capstone architecture and explain any failure in the demo video." }
-    ];
-
-    var KEY = "learning-robotics-v1";
-    var state = { done: {}, notes: {} };
-    try {
-      var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (saved && saved.done) state = { done: saved.done, notes: saved.notes || {} };
-    } catch (e) {}
-
-    function save() {
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-    }
-
-    function el(tag, attrs, text) {
-      var e = document.createElement(tag);
-      if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
-      if (text != null) e.textContent = text;
-      return e;
-    }
-
-    function fmt(d) {
-      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-    }
-
-    function weekStart(n) {
-      var d = new Date(START);
-      d.setDate(d.getDate() + (n - 1) * 7);
-      return d;
-    }
-
-    function currentWeek() {
-      var today = new Date();
-      today.setHours(0, 0, 0, 0);
-      var diff = Math.floor((today - START) / 86400000);
-      if (diff < 0) return 0;
-      var w = Math.floor(diff / 7) + 1;
-      return w > 16 ? 17 : w;
-    }
-
-    function idsForWeek(w) {
-      var ids = w.items.map(function (_, i) { return "w" + w.n + "-" + i; });
-      ids.push("w" + w.n + "-d");
-      return ids;
-    }
-
-    function checkbox(id, label, extraClass) {
-      var row = el("label", { "class": "check" + (extraClass ? " " + extraClass : "") });
-      var box = el("input", { type: "checkbox", "data-id": id });
-      box.checked = !!state.done[id];
-      box.addEventListener("change", function () {
-        if (box.checked) state.done[id] = true; else delete state.done[id];
-        save();
-        refresh();
-      });
-      row.appendChild(box);
-      row.appendChild(el("span", null, label));
-      return row;
-    }
-
-    function renderWeeks() {
-      var list = document.getElementById("week-list");
-      var cur = currentWeek();
-      PHASES.forEach(function (p, pi) {
-        list.appendChild(el("h3", { "class": "phase-title" }, "Phase " + (pi + 1) + ": " + p.name));
-        p.weeks.forEach(function (n) {
-          var w = WEEKS[n - 1];
-          var start = weekStart(n);
-          var end = new Date(start); end.setDate(end.getDate() + 6);
-          var det = el("details", { "class": "week", id: "week-" + n });
-          if (n === cur) { det.open = true; det.classList.add("current"); }
-          var sum = el("summary");
-          sum.appendChild(el("span", { "class": "week-name" }, "Week " + n + ". " + w.title));
-          sum.appendChild(el("span", { "class": "week-meta", "data-week": n }, fmt(start) + " to " + fmt(end)));
-          det.appendChild(sum);
-
-          var body = el("div", { "class": "week-body" });
-          w.items.forEach(function (t, i) { body.appendChild(checkbox("w" + n + "-" + i, t)); });
-          body.appendChild(checkbox("w" + n + "-d", "Deliverable: " + w.deliverable, "deliverable"));
-          if (w.math) body.appendChild(el("p", { "class": "muted small math" }, "Math thread: " + w.math));
-          if (w.res && w.res.length) {
-            body.appendChild(el("p", { "class": "res-title" }, "Resources"));
-            var ul = el("ul", { "class": "res" });
-            w.res.forEach(function (r) {
-              var li = el("li");
-              li.appendChild(el("span", { "class": "res-tag tag-" + r.t.toLowerCase() }, r.t));
-              li.appendChild(el("a", { href: r.u, target: "_blank", rel: "noopener" }, r.l));
-              ul.appendChild(li);
-            });
-            body.appendChild(ul);
-          }
-
-          var notes = el("textarea", { rows: "2", placeholder: "Notes, blockers, links for this week", "aria-label": "Notes for week " + n });
-          notes.value = state.notes[n] || "";
-          notes.addEventListener("input", function () {
-            if (notes.value) state.notes[n] = notes.value; else delete state.notes[n];
-            save();
-          });
-          body.appendChild(notes);
-          det.appendChild(body);
-          list.appendChild(det);
-        });
-      });
-    }
-
-    function renderCheckpoints() {
-      var list = document.getElementById("checkpoint-list");
-      CHECKPOINTS.forEach(function (c) {
-        list.appendChild(checkbox("cp-" + c.after, "After week " + c.after + ". " + c.text, "checkpoint"));
-      });
-    }
-
-    function refresh() {
-      var all = [];
-      WEEKS.forEach(function (w) { all = all.concat(idsForWeek(w)); });
-      CHECKPOINTS.forEach(function (c) { all.push("cp-" + c.after); });
-      var done = all.filter(function (id) { return state.done[id]; }).length;
-      document.getElementById("overall-label").textContent = done + " of " + all.length + " done (" + Math.round(100 * done / all.length) + "%)";
-      document.getElementById("overall-bar").style.width = (100 * done / all.length) + "%";
-
-      var cur = currentWeek();
-      var cw = document.getElementById("current-week");
-      cw.textContent = cur === 0 ? "Starts Nov 23" : cur > 16 ? "Plan period finished" : "This is week " + cur;
-
-      var pp = document.getElementById("phase-progress");
-      pp.innerHTML = "";
-      PHASES.forEach(function (p, pi) {
-        var ids = [];
-        p.weeks.forEach(function (n) { ids = ids.concat(idsForWeek(WEEKS[n - 1])); });
-        var d = ids.filter(function (id) { return state.done[id]; }).length;
-        var li = el("li");
-        li.appendChild(el("span", null, (pi + 1) + ". " + p.name));
-        var bar = el("span", { "class": "bar small-bar" });
-        var fill = el("span"); fill.style.width = (100 * d / ids.length) + "%";
-        bar.appendChild(fill);
-        li.appendChild(bar);
-        li.appendChild(el("span", { "class": "muted count" }, d + "/" + ids.length));
-        pp.appendChild(li);
-      });
-
-      WEEKS.forEach(function (w) {
-        var ids = idsForWeek(w);
-        var d = ids.filter(function (id) { return state.done[id]; }).length;
-        var meta = document.querySelector('.week-meta[data-week="' + w.n + '"]');
-        var start = weekStart(w.n); var end = new Date(start); end.setDate(end.getDate() + 6);
-        meta.textContent = fmt(start) + " to " + fmt(end) + " · " + d + "/" + ids.length;
-        document.getElementById("week-" + w.n).classList.toggle("complete", d === ids.length);
-      });
-    }
-
-    function syncBoxes() {
-      document.querySelectorAll('input[type="checkbox"][data-id]').forEach(function (b) {
-        b.checked = !!state.done[b.getAttribute("data-id")];
-      });
-      document.querySelectorAll(".week textarea").forEach(function (t, i) {
-        t.value = state.notes[i + 1] || "";
-      });
-    }
-
-    document.getElementById("jump").addEventListener("click", function () {
-      var cur = Math.min(Math.max(currentWeek(), 1), 16);
-      var d = document.getElementById("week-" + cur);
-      d.open = true;
-      d.scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("export").addEventListener("click", function () {
-      var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      var a = el("a", { href: URL.createObjectURL(blob), download: "learning-progress.json" });
-      document.body.appendChild(a); a.click(); a.remove();
-    });
-
-    document.getElementById("import").addEventListener("change", function (e) {
-      var f = e.target.files[0];
-      if (!f) return;
-      f.text().then(function (txt) {
-        try {
-          var s = JSON.parse(txt);
-          if (!s || typeof s.done !== "object") throw new Error("bad file");
-          state = { done: s.done, notes: s.notes || {} };
-          save(); syncBoxes(); refresh();
-        } catch (err) {
-          document.querySelector(".note").textContent = "That file isn't a progress export.";
-        }
-        e.target.value = "";
-      });
-    });
-
-    var resetArmed = false;
-    var resetBtn = document.getElementById("reset");
-    resetBtn.addEventListener("click", function () {
-      if (!resetArmed) {
-        resetArmed = true;
-        resetBtn.textContent = "Click again to clear everything";
-        setTimeout(function () { resetArmed = false; resetBtn.textContent = "Reset"; }, 4000);
-        return;
-      }
-      state = { done: {}, notes: {} };
-      save(); syncBoxes(); refresh();
-      resetArmed = false; resetBtn.textContent = "Reset";
-    });
-
-    renderWeeks();
-    renderCheckpoints();
-    refresh();
-  })();
-  </script>
-</body>
-</html>
+// scripted VLA
+{const B=[[225,'#e0231c'],[315,'#1f3fff'],[405,'#f2c200']],V=[['Pick up the red block',0,'Familiar words. Right block.'],['Grab the crimson cube',1,'Same meaning, new words. Wrong block.'],['Lift the block by the blue one, on the left',1,'It heard "blue" and went there.']];let cur=[225,120],raf=0;
+$('vm').innerHTML=V.map((v,i)=>`<button id="vm${i}">${v[0]}</button>`).join('');
+const draw=()=>{const x0=80,y0=225,l=175;let dx=cur[0]-x0,dy=cur[1]-y0,r=Math.min(2*l-1,Math.hypot(dx,dy)),a=Math.atan2(dy,dx)-Math.acos(r/(2*l)),ex=x0+l*Math.cos(a),ey=y0+l*Math.sin(a);
+ $('arm').innerHTML=checks(260,60)+`<rect x="0" y="256" width="480" height="8" fill="var(--ink)"/>`+B.map(b=>`<rect x="${b[0]-21}" y="214" width="42" height="42" rx="4" fill="${b[1]}"/><path d="M${b[0]-21} 246h42v6a4 4 0 0 1-4 4h-34a4 4 0 0 1-4-4z" opacity=".25"/>`).join('')+`<rect x="50" y="222" width="60" height="36" rx="6" fill="var(--ink)"/><path d="M${x0} ${y0}L${ex} ${ey}L${cur[0]} ${cur[1]}" fill="none" stroke="var(--orange)" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>`+[[x0,y0],[ex,ey],cur].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="var(--ink)"/>`).join('')+`<path d="M${cur[0]-16} ${cur[1]+30}v-16h32v16" fill="none" stroke="var(--ink)" stroke-width="7"/><text x="240" y="302" text-anchor="middle" font-size="19" fill="var(--ink)">x  y  z   +   3 turns   +   grip</text>`};
+const go=i=>{V.forEach((_,j)=>$('vm'+j).setAttribute('aria-pressed',i===j));$('vs').textContent=V[i][2];const to=[B[V[i][1]][0],190],a=[...cur],t0=performance.now();cancelAnimationFrame(raf);const f=t=>{const k=still?1:Math.max(0,Math.min(1,(t-t0)/900)),e=k*k*(3-2*k);cur=[a[0]+(to[0]-a[0])*e,a[1]+(to[1]-a[1])*e-Math.sin(Math.PI*e)*50];draw();if(k<1)raf=requestAnimationFrame(f)};f(t0)};
+V.forEach((_,i)=>$('vm'+i).onclick=()=>go(i));go(0)}
+}
+</script></body></html>
