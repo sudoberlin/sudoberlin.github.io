@@ -33,7 +33,7 @@ li.st::before{content:counter(s);font:700 22px/44px Saira,sans-serif;width:44px;
 .fin{width:100%;margin-top:8px;font-size:19px;min-height:56px}
 .nav{display:flex;gap:10px;margin-top:32px}.nav button{flex:1}.tip{background:var(--floor);border-radius:6px;padding:14px 16px;margin-top:20px;font-size:17px}
 </style>
-<nav class="top"><p><a href="../">Shubham Singh</a><a href="../tools/">Tools</a></p><div><button id="tday">Today</button><button id="tall">All 36 days</button></div></nav>
+<nav class="top"><p><a href="../">Shubham Singh</a><a href="../tools/">Tools</a></p><div><button id="tday">Today</button><button id="tall">All 37 days</button></div></nav>
 <main>
 <div id="vday">
 <header class="head"><h1 id="dn">Day 1</h1><p id="di"></p><div class="prog"><i id="pb"></i></div><p class="small" id="pt"></p></header>
@@ -47,7 +47,7 @@ li.st::before{content:counter(s);font:700 22px/44px Saira,sans-serif;width:44px;
 <section class="demo" data-t="3"><h2>Optional: see a VLA get confused</h2><svg class="sim" id="arm" viewBox="0 0 480 320" role="img" aria-label="Robot arm reaching for a block after an instruction"></svg><p>Same block, different words. Scripted example of the failure you'll measure, not a real model.</p><div class="btns" id="vm"></div><p class="say" id="vs"></p></section>
 </div>
 <style>#vall h1{font-size:40px;padding-top:28px}.tp{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:32px 0 8px;border-bottom:3px solid var(--ink);padding-bottom:8px}.tp h2{font-size:26px}.row{display:grid;grid-template-columns:76px minmax(0,1fr) 34px;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--floor2);border-radius:0;padding:12px 0;align-items:center;font-weight:400;line-height:1.35}.row b{font-family:Saira,sans-serif}.row small{display:block;color:var(--dim);font-size:15px}.row em{font-style:normal;display:block}.row.now{background:var(--orange);color:#17181a;padding-inline:10px;border-radius:6px}.row.now small{color:#17181a}.ck{width:28px;height:28px;border:2px solid currentColor;border-radius:50%}.ck.half{background:linear-gradient(90deg,var(--go) 50%,transparent 50%)}.ck.full{background:var(--go);border-color:var(--go)}</style>
-<div id="vall" hidden><h1>All 36 days</h1><p>Tap a day to open it.</p><div id="list"></div></div>
+<div id="vall" hidden><h1>All 37 days</h1><p>Tap a day to open it.</p><div id="list"></div></div>
 <p class="small" id="sv" style="margin-top:32px">Your progress is saved in this browser.</p>
 </main>
 <script>
@@ -127,7 +127,7 @@ model.learn(100_000)
 print(evaluate_policy(model, model.get_env(), n_eval_episodes=10))
 model.save("ppo_pendulum")`,'pip install stable-baselines3'],
 ['t','PPO vs LQR','Compare practice needed, cart position and smoothness of the force. Both balance, but they don\'t behave the same.',[],'One chart and one sentence on what PPO ignores.']]},
-{p:1,s:'PPO',t:'Break the reward',why:'RL gives you what you rewarded, not what you meant. Seeing that yourself is worth more than another algorithm.',skip:'TRPO math, multi-agent RL, Atari.',d:[
+{p:1,s:'PPO',t:'Break the reward',why:'RL gives you what you rewarded, not what you meant. Seeing that yourself is worth more than another algorithm.',skip:'TRPO math and Atari. Multi-agent RL gets its own days right after this phase.',d:[
 ['w','How PPO works','Small safe steps: improve the policy, but clip the change so one bad batch can\'t wreck it.',[['v','Proximal Policy Optimization Explained','Edan Meyer, all of it',18,Y('HrapVFNBN64')],['r','Spinning Up: PPO','Quick Facts, Key Equations, Pseudocode. Stop at Documentation.',15,SU+'algorithms/ppo.html']],'You can explain clipping with a drawing.'],
 ['w','Why RL is noisy, and two fixes','Berkeley\'s lecture. Part 3 covers reward-to-go and baselines, which every modern method uses.',[['v','CS 285 Lecture 5, Part 1','All of it',14,Y('GKoKNYaBvM0')],['v','CS 285 Lecture 5, Part 3','All of it',15,Y('VgdSubQN35g')]],'You can say what a baseline does.'],
 ['c','Change the reward','Pay for speed, then pay only for staying centered. Retrain each time and watch what it does.',[['v','Tweaking Custom Environment Rewards','sentdex, all of it',12,Y('yvwxbkKX9dc')]],'You caught it cheating at least once.'],
@@ -141,32 +141,105 @@ model.save("ppo_pendulum")`,'pip install stable-baselines3'],
 ['c','Add sensor noise','Same noise you gave the arm on day 11. Compare with your IK + PD controller.',[],'You know which one degrades faster.'],
 ['c','Collect wins and failures','Save 5 clips where RL wins and 5 where it loses. Label each with one reason.',[],'10 labeled clips.'],
 ['t','Checkpoint: RL','Write half a page: where RL beats control, where it loses, and what it cost in training steps.',[],'Half a page with your own charts on GitHub.']]},
+{p:1,k:'m',s:'Teams',t:'Two learners at once',why:'A robot working with a person has a partner that adapts too. Multi-agent RL trains for that.',skip:'QMIX, value decomposition, Nash equilibrium maths, StarCraft and self-play. They come after this plan.',d:[
+['w','Why a second learner breaks things','Your PPO assumed the world stays the same while it learns. A learning partner changes the world every update. That is called non-stationarity.',[['v','Introduction to Multi-Agent Reinforcement Learning','MATLAB, all of it',15,Y('qgb0gyrpiGk')],['r','The MARL book, free PDF','Only section 5.4.1, pages 102 to 104',10,'https://marl-book.com/download']],'You can explain non-stationarity with two people carrying a sofa.'],
+['c','Give each joint its own brain','Same Reacher arm, split in two. Joint 1 is one agent, joint 2 is another, and neither sees the other\'s angle. Save this as marl.py, then find the lines where each joint acts and where each one updates.',[['r','Multi-agent Reacher page','Only the "2x1" row and Observation Space',5,'https://robotics.farama.org/envs/MaMuJoCo/ma_reacher/']],'Mean return climbs from about -24 to about -10. Took 2 minutes on a plain 2-core CPU.',`import sys, numpy as np, torch, torch.nn as nn
+from gymnasium_robotics import mamujoco_v1
+CENTRAL = "central" in sys.argv          # critic sees the whole arm, actors never do
+SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+torch.manual_seed(SEED); torch.set_num_threads(1)
+make = lambda: mamujoco_v1.parallel_env("Reacher", "2x1", agent_obsk=0)
+N, T, G, L = 8, 200, 0.95, 0.9           # envs, steps per update, discount, GAE
+envs = [make() for _ in range(N)]; A = ["agent_0", "agent_1"]
+obs = [e.reset(seed=SEED * 100 + i)[0] for i, e in enumerate(envs)]
+net = lambda i, o: nn.Sequential(nn.Linear(i, 64), nn.Tanh(), nn.Linear(64, 64), nn.Tanh(), nn.Linear(64, o))
+size = {a: len(obs[0][a]) for a in A}; S = len(envs[0].state())
+actor = {a: net(size[a], 1) for a in A}
+critic = {a: net(S if CENTRAL else size[a], 1) for a in A}
+logstd = {a: nn.Parameter(torch.full((1,), -0.5)) for a in A}
+opt = {a: torch.optim.Adam([*actor[a].parameters(), *critic[a].parameters(), logstd[a]], 1e-3) for a in A}
+dist = lambda a, o: torch.distributions.Normal(actor[a](o), logstd[a].exp())
+f = lambda x: torch.as_tensor(np.array(x), dtype=torch.float32)
+score, run = [], np.zeros(N)
+if __name__ == "__main__":
+    for update in range(200):
+        D = {a: dict(o=[], v=[], u=[], p=[]) for a in A}; R = []; E = []
+        for t in range(T + 1):
+            st = f([e.state() for e in envs]); act = {}
+            for a in A:
+                o = f([x[a] for x in obs]); c = st if CENTRAL else o
+                with torch.no_grad(): d = dist(a, o); u = d.sample(); v = critic[a](c)[:, 0]
+                D[a]["v"].append(v)
+                if t < T:
+                    D[a]["o"].append((o, c)); D[a]["u"].append(u); D[a]["p"].append(d.log_prob(u)[:, 0]); act[a] = u.numpy()
+            if t == T: break
+            r = np.zeros(N); end = np.zeros(N)
+            for i, e in enumerate(envs):
+                obs[i], rew, _, cut, _ = e.step({a: np.clip(act[a][i], -1, 1) for a in A})
+                r[i] = rew["agent_0"]; run[i] += r[i]
+                if cut["agent_0"]: score.append(run[i]); run[i] = 0; end[i] = 1; obs[i] = e.reset()[0]
+            R.append(f(r)); E.append(f(end))
+        for a in A:                      # each joint updates on its own
+            V = D[a]["v"]; g = torch.zeros(N); adv = []
+            for t in reversed(range(T)):
+                g = R[t] + G * V[t+1] * (1 - E[t]) - V[t] + G * L * (1 - E[t]) * g; adv.insert(0, g)
+            adv = torch.cat(adv); ret = adv + torch.cat(V[:-1]); adv = (adv - adv.mean()) / adv.std()
+            o, c = (torch.cat(z) for z in zip(*D[a]["o"])); u = torch.cat(D[a]["u"]); p = torch.cat(D[a]["p"])
+            for _ in range(10):
+                for b in torch.randperm(N * T).split(400):
+                    k = (dist(a, o[b]).log_prob(u[b])[:, 0] - p[b]).exp()
+                    loss = -torch.min(k * adv[b], k.clamp(.8, 1.2) * adv[b]).mean() + .5 * (critic[a](c[b])[:, 0] - ret[b]).pow(2).mean()
+                    opt[a].zero_grad(); loss.backward(); opt[a].step()
+        if update % 20 == 19: print(update + 1, "mean return", round(np.mean(score[-200:]), 1), flush=True)
+    torch.save({a: actor[a].state_dict() for a in A}, f"team{SEED}{'c' if CENTRAL else ''}.pt")`,'pip install gymnasium-robotics'],
+['c','One brain or two','Run marl.py with seeds 1 and 2. Plot all three curves, then add your SAC arm\'s return as a flat line. The gap is the price of splitting the brain.',[],'One chart: three teams and one single-brain arm.'],
+['w','Train together, act alone','During training the critic may see everything. The actors never do. That is CTDE, and with PPO it is called MAPPO.',[['v','How to train Multi Agent Collaborative Agents','Start at 13:38 (link does), watch to the end',8,Y('Ji5VTbH7i08?t=818')],['r','The MARL book, free PDF','Section 9.1.3 (page 222) and 9.4.2 (pages 232 to 235)',20,'https://marl-book.com/download']],'You can say what the critic sees, what the actor sees, and why the critic is thrown away at the end.'],
+['c','Show the critic the whole arm','Run python marl.py 0 central, then seeds 1 and 2 the same way. Only the critic changed. Add the curves to your chart.',[],'The central critic scores better. In a test run it went from about -10 to about -8.'],
+['c','Swap the partner','Save this as swap.py next to marl.py. It makes your trained team 0 work with a stranger from team 1, a limp partner and a shaky one. This is the human-robot question: does it still work with someone it never trained with?',[],'Four numbers and one sentence on which partner hurts most. In a test run the stranger cost under 1 point and the shaky one about 12.',`import numpy as np, torch
+from marl import make, actor, f, A
+def play(partner, me=0, n=100):
+    actor["agent_0"].load_state_dict(torch.load(f"team{me}.pt")["agent_0"])
+    actor["agent_1"].load_state_dict(torch.load(f"team{1 - me if partner == 'stranger' else me}.pt")["agent_1"])
+    env = make(); rng = np.random.default_rng(0); out = []
+    for k in range(n):
+        o, _ = env.reset(seed=10_000 + k); total = 0
+        for _ in range(50):
+            with torch.no_grad(): act = {a: actor[a](f(o[a])).numpy() for a in A}
+            if partner == "limp": act["agent_1"] *= 0
+            if partner == "shaky": act["agent_1"] += rng.normal(0, 0.5, 1)
+            o, r, *_ = env.step({a: np.clip(u, -1, 1).astype("float32") for a, u in act.items()})
+            total += r["agent_0"]
+        out.append(total)
+    return round(float(np.mean(out)), 1)
+for p in ("teammate", "stranger", "limp", "shaky"): print(p, play(p))`],
+['r','Read two papers that use this','You know the main ideas now. For each paper write down who the agents are, what each one sees, what the critic sees, and what changes when a real person joins.',[['r','HALO','Abstract, section 1 and section 3',30,'https://arxiv.org/html/2603.03741'],['r','Cognition to Control','Only section III-B, partner-aware MARL',20,'https://arxiv.org/html/2603.03768v2']],'A small table with both papers filled in.'],
+['t','Checkpoint: multi-agent RL','Half a page with your own charts: what splitting the brain cost, what the central critic bought, and what a bad partner did. End with one question you\'d ask the authors.',[],'The page and your question are on GitHub.']]},
 {p:2,s:'Copy',t:'Clone your own controller',why:'Most VLAs are trained by copying demonstrations. Here you build the smallest possible version of one.',skip:'Inverse RL and GAIL.',d:[
 ['w','Copying, and why it drifts','The best single lecture for this phase. One small mistake leads somewhere the demos never went, so the next is bigger.',[['v','CS 285 Lecture 2, Part 1','All of it. Covers cloning, drift and DAgger.',24,Y('HUzyjOsd2PA')],['r','Robot Learning: A Tutorial','Section 4, the intro only. Stop at 4.1.',15,TUT]],'You can explain drift with a driving example.'],
 ['c','Record 50 demos','Your IK + PD arm is the expert. Save (observation, action) at every step on 50 random targets.',[],'One file with 50 episodes in it.'],
 ['c','Train the copy','A 2-layer PyTorch network: observation in, action out, mean squared error. Nothing fancy.',[],'Validation loss goes down and flattens.'],
 ['c','Run the copy','Loss looks great, but does the arm reach? Plot expert and copy paths together.',[],'You found a target where it drifts off.'],
-['c','5, 20 or 50 demos','Retrain on each amount, same test targets. This is the data question every robot lab argues about.',[],'Three trained copies.'],
-['t','Success vs number of demos','Test each copy on 50 new targets.',[],'One chart: demos across, success rate up.']]},
-{p:2,s:'Fix drift',t:'Stop the snowball',why:'DAgger, action chunking and diffusion are three answers to the same drift. SmolVLA uses chunking too.',skip:'Diffusion math (tutorial 4.1.2) and training ACT from scratch.',d:[
-['w','When copying works anyway','Better data and better models can beat drift without asking the expert again.',[['v','CS 285 Lecture 2, Part 2','All of it',15,Y('988gLurg01U')],['r','DAgger paper','Only the algorithm box',10,'https://arxiv.org/abs/1011.0686']],'You can write DAgger as 4 steps.'],
-['c','Code DAgger','Let the copy drive, ask your expert what it would have done, add that to the data, retrain. Do 5 rounds.',[],'Drift shrinks each round.'],
+null,
+null]},
+{p:2,s:'Fix drift',t:'Stop the snowball',why:'DAgger and action chunking are two answers to the same drift. SmolVLA uses chunking too.',skip:'Diffusion Policy and training ACT from scratch.',d:[
+null,
+['c','Code DAgger','Let the copy drive, ask your expert what it would have done, add that to the data, retrain. Do 5 rounds.',[['r','DAgger paper','Only the algorithm box',10,'https://arxiv.org/abs/1011.0686']],'Drift shrinks each round.'],
 ['w','ACT: predict many moves at once','Predicting a chunk of actions means fewer chances to drift. Ignore the variational part.',[['v','ALOHA and ACT','Hugging Face, talk by Alexander Soare',56,Y('ft73x0LfGpM')]],'You can say why chunks reduce drift.'],
-['w','Diffusion Policy, by its author','When two ways around an obstacle are both right, averaging them crashes. Diffusion picks one.',[['v','Diffusion Policy','Hugging Face, talk by Cheng Chi',60,Y('M03sZFfW-qU')]],'You can draw the two-ways-around problem.'],
+null,
 ['c','Open real robot data','Load one public LeRobot dataset. Look at the camera frames, the actions and the task sentence.',[['r','Robot Learning: A Tutorial','Sections 1.1 and 1.2, with the code',20,TUT]],'You printed one sample and know every field.'],
 ['t','Checkpoint: imitation','Draw why small errors snowball, then add your copy vs DAgger result.',[],'One drawing and one chart on GitHub.']]},
 {p:3,s:'Run it',t:'Run a real VLA',why:'Everything meets here: camera and words in, hand motion out, learned by copying. You run a trained model, you don\'t train one.',skip:'Fine-tuning, π0.5 and GR00T. Come back to them after this plan.',d:[
 ['w','What a VLA is','Start with the big picture, then the small model you\'ll actually use.',[['v','What Are Vision-Language-Action Models?','Ilia, VLA Series Ep. 1',35,Y('8dZUOo5xWFw')],['v','SmolVLA: 450M Parameter VLA','Foundation Models For Robotics',7,Y('bIlEsJQiBIo')]],'You can draw it: images + words, model, actions.'],
 ['w','OpenVLA, by its author','Watch at 1.25x. Listen for how actions become tokens, and for what fails.',[['v','OpenVLA','Hugging Face, talk by Moo Jin Kim',63,Y('-0s0v3q7mBk')]],'You know one way OpenVLA and SmolVLA differ.'],
 ['c','Get a Linux GPU ready','LIBERO, the test kitchen for VLAs, doesn\'t run on a Mac. Use Colab or a rented GPU and save your setup steps in a script.',[['r','LeRobot: LIBERO','Installation and Single-suite evaluation only',10,LD+'libero']],'import libero works on the remote machine.'],
-['c','Run one task','One task, 5 episodes. If it complains about camera names, check the rename_map option in the SmolVLA docs.',[['r','SmolVLA checkpoint for LIBERO','Just the model id',2,'https://huggingface.co/HuggingFaceVLA/smolvla_libero'],['r','LeRobot: SmolVLA','The rename_map note',5,LD+'smolvla']],'You have a success rate and saved videos.',`# remote Linux GPU. Based on the LeRobot docs, not test-run yet.
+['c','Run one task','One task, 5 episodes. If it complains about camera names, check the rename_map option in the SmolVLA docs. Then watch all 5 and write what happened in 5 words each.',[['r','SmolVLA checkpoint for LIBERO','Just the model id',2,'https://huggingface.co/HuggingFaceVLA/smolvla_libero'],['r','LeRobot: SmolVLA','The rename_map note',5,LD+'smolvla']],'You have a success rate and saved videos.',`# remote Linux GPU. Based on the LeRobot docs, not test-run yet.
 export MUJOCO_GL=egl
 lerobot-eval \\
   --policy.path=HuggingFaceVLA/smolvla_libero \\
   --env.type=libero --env.task=libero_object \\
   --env.task_ids='[0]' \\
   --eval.batch_size=1 --eval.n_episodes=5`],
-['w','Watch every episode','No skipping. For each one write what happened in 5 words.',[],'You can tell a bad grasp from a wrong object.'],
+null,
 ['t','Your baseline','All 10 tasks in libero_object with 10 episodes each. Write down every setting, because settings change the score.',[['r','Success Rates Are Not Model Properties','Abstract and the main results table',15,'https://arxiv.org/pdf/2611.38676']],'A baseline number you can reproduce twice.']]},
 {p:3,s:'Reword',t:'Change only the words',why:'This is your own research question: does the robot still understand when you say it differently? Same scene, same start, new sentence.',skip:'Changing camera, lighting or objects. One variable only.',d:[
 ['c','Write the rewordings','5 per task: synonym, new word order, longer, vaguer, and as a question. A person must still pick the same object.',[['r','LIBERO-plus','Skim it. It also varies instructions, so know how yours differs.',10,LD+'libero_plus'],['r','Your repo','Put the list here',2,'https://github.com/sudoberlin/vla-phrasing-brittleness']],'50 sentences in one file.'],
@@ -179,14 +252,14 @@ lerobot-eval \\
 ['c','Make the numbers solid','Rerun the baseline and the worst rewording with at least 20 episodes per task.',[],'The gap is still there, or you honestly report that it isn\'t.'],
 ['c','One main chart','Success for each rewording type, with error bars. The title states the finding.',[],'A stranger gets it in 5 seconds.'],
 ['c','Three failure clips','Pick the clearest ones. Put the sentence under each.',[],'3 GIFs in the README.'],
-['c','Write the README','Question, method, chart, clips, limits, how to run it. In that order.',[],'Someone else could rerun it.'],
-['r','Cut it down','Read it aloud. Remove every sentence that doesn\'t help the reader.',[],'One screen before the first scroll.'],
+['c','Write the README','Question, method, chart, clips, limits, how to run it. In that order. Read it aloud and cut every sentence that doesn\'t help.',[],'Someone else could rerun it.'],
+null,
 ['t','Publish','Push it, pin the repo, add it to your site and CV.',[],'The link is live. You finished.']]}];
 const K={v:'<circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 13l15 9-15 9z" fill="currentColor"/>',r:'<path d="M22 11C16 6 9 6 4 8v27c5-2 12-2 18 3 6-5 13-5 18-3V8c-5-2-12-2-18 3zM22 11v27" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>'};
-const T=['Control','Reinforcement learning','Imitation learning','Vision-language-action (VLA)'];
-// one unit = half a day; ids stay w1d1..w12d6 so saved ticks keep working
-const U=W.flatMap((k,w)=>k.d.map((x,d)=>({id:`w${w+1}d${d+1}`,p:k.p,wk:k,x})));const N=36,day=n=>[U[2*n-2],U[2*n-1]];
-const date=n=>{const i=n-1;return new Date(2026,11,28+7*Math.floor(i/6)+i%6)},fmt=(n,o)=>date(n).toLocaleDateString('en-US',o);
+const T=['Control','RL and multi-agent RL','Imitation learning','Vision-language-action (VLA)'];
+// one unit = half a day; null = removed. ids stay w1d1..w12d6 (m1..m8 for multi-agent) so saved ticks keep working
+let wn=0;const U=W.flatMap(k=>{const w=k.k||`w${++wn}d`;return k.d.map((x,d)=>x&&{id:w+(d+1),p:k.p,wk:k,x}).filter(Boolean)});const N=U.length/2,day=n=>[U[2*n-2],U[2*n-1]];
+const date=n=>new Date(2026,11,25+n),fmt=(n,o)=>date(n).toLocaleDateString('en-US',o);
 const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let done={},cur=1,view='day';const full=n=>day(n).every(u=>done[u.id]);const now=()=>{for(let n=1;n<=N;n++)if(!full(n))return n;return N};
 function part(u,i){const[t,h,say,res,ok,code,pip]=u.x,m=res.reduce((a,r)=>a+r[3],0),v=res.some(r=>r[0]==='v'),rd=res.some(r=>r[0]==='r');
@@ -194,7 +267,7 @@ return`<section class="part" data-u="${u.id}"><p class="small">${i?'Second half 
 function openDay(n){cur=n;view='day';const d=day(n),[a]=d;$('dn').textContent='Day '+n;$('di').textContent=`${T[a.p]}. Planned for ${fmt(n,{weekday:'long',month:'long',day:'numeric'})}, 6 hours.`;
 $('parts').innerHTML=d.map(part).join('')+`<p class="tip"><b>Skip:</b> ${esc(a.wk.skip)}</p>`;document.querySelectorAll('.demo').forEach(e=>e.hidden=!(U.findIndex(u=>u.p==e.dataset.t)===2*n-2));paint()}
 function paint(){const c=U.filter(u=>done[u.id]).length,n0=now();$('vday').hidden=view!=='day';$('vall').hidden=view!=='all';$('tday').setAttribute('aria-pressed',view==='day'&&cur===n0);$('tall').setAttribute('aria-pressed',view==='all');
-$('pb').style.width=c/72*100+'%';$('pt').textContent=c?`${Array.from({length:N},(_,i)=>i+1).filter(full).length} of 36 days finished`:'36 days in total, Monday to Saturday. Last day: '+fmt(36,{month:'long',day:'numeric'})+'.';
+$('pb').style.width=c/U.length*100+'%';$('pt').textContent=c?`${Array.from({length:N},(_,i)=>i+1).filter(full).length} of ${N} days finished`:N+' days, every day including Sundays. Last day: '+fmt(N,{month:'long',day:'numeric'})+'.';
 document.querySelectorAll('.part').forEach((e,i)=>{const o=!!done[e.dataset.u],b=e.querySelector('.fin');e.classList.toggle('ok',o);b.setAttribute('aria-pressed',o);b.textContent=o?'Finished. Tap to undo':i?'I finished the second half':'I finished the first half'});
 $('prev').disabled=cur===1;$('next').disabled=cur===N;$('next').className=full(cur)?'go':'';
 $('list').innerHTML=T.map((t,p)=>{const ns=[];for(let n=1;n<=N;n++)if(day(n)[0].p===p)ns.push(n);const o={month:'short',day:'numeric'};return`<div class="tp"><h2>${t}</h2><span>${fmt(ns[0],o)} to ${fmt(ns.at(-1),o)}</span></div>`+ns.map(n=>{const d=day(n),k=d.filter(u=>done[u.id]).length;return`<button class="row${n===n0?' now':''}" data-n="${n}"><span><b>Day ${n}</b><small>${fmt(n,o)}</small></span><span>${d.map(u=>`<em>${esc(u.x[1])}</em>`).join('')}</span><span class="ck${k===2?' full':k?' half':''}" role="img" aria-label="${k} of 2 done"></span></button>`}).join('')}).join('')}
